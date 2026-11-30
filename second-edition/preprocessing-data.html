@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Python, from raw text to structured data, and preparing data for analysis.">
+
+<title>Preprocessing Data – Coding Provenance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-53d47d576a02a1ecc24eaa582aa87cde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+document.documentElement.classList.add('js');
+// v1 participant gate. Not security: it keeps casual visitors out of
+// second-edition/, nothing more. The value is a PBKDF2-SHA256 hash of the
+// password (salt "coding-provenance-2026", 310000 iterations); see README.
+window.CP_ACCESS = '062700d22bef93b41f571f6d42141770156273d443aee65560a75a34b747d1ec';
+(function () {
+  var path = location.pathname;
+  var at = path.indexOf('/second-edition/');
+  if (at === -1) return;
+  var token = null;
+  try { token = sessionStorage.getItem('cp-access') || localStorage.getItem('cp-access'); } catch (e) {}
+  if (token === window.CP_ACCESS) return;
+  var next = path.slice(at + '/second-edition/'.length) || 'index.html';
+  location.replace('../access.html?next=' + encodeURIComponent(next));
+})();
+</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="../site_libs/bootstrap/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<meta name="robots" content="noindex, nofollow">
+
+
+<meta property="og:title" content="Preprocessing Data – Coding Provenance">
+<meta property="og:description" content="Python, from raw text to structured data, and preparing data for analysis.">
+<meta property="og:image" content="https://codingprovenance.org/images/plates/preprocessing-1600.webp">
+<meta property="og:site_name" content="Coding Provenance">
+<meta property="og:image:alt" content="Women dressed in white ironing and folding linen at long tables in a bright workroom; in the foreground an older woman talks with a young newcomer.">
+<meta name="twitter:title" content="Preprocessing Data – Coding Provenance">
+<meta name="twitter:description" content="Python, from raw text to structured data, and preparing data for analysis.">
+<meta name="twitter:image" content="https://codingprovenance.org/images/plates/preprocessing-1600.webp">
+<meta name="twitter:image:alt" content="Women dressed in white ironing and folding linen at long tables in a bright workroom; in the foreground an older woman talks with a young newcomer.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../second-edition/index.html">
+    <span class="navbar-title">Coding Provenance</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../second-edition/structuring-data.html"> 
+<span class="menu-text">Knowledge Design</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../second-edition/preprocessing-data.html" aria-current="page"> 
+<span class="menu-text">Preprocessing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../second-edition/analysing-data.html"> 
+<span class="menu-text">Analyzing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../second-edition/visualising-data.html"> 
+<span class="menu-text">Visualizing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../second-edition/resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-editions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Editions</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-editions">    
+        <li>
+    <a class="dropdown-item" href="https://provenance-lab.github.io/coding_provenance/">
+ <span class="dropdown-text">First edition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../index.html">
+ <span class="dropdown-text">Workshop home</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+<!--
+THESIS: Kept like a dealer's stock book: every page an entry, the materials and the bibliography numbered rows, every picture with its record. Refuses the hero-photo-over-card-grid workshop page.
+OWN-WORLD: Near-white paper, ink, blue hairline rules, one red double margin rule with numbers to its left; Archivo across widths, tabular figures; no textures, handwriting or shadows.
+STORY: A participant sees what, when and where, finds any session in seconds, and watches a museum's provenance sentence become a table.
+FIRST VIEWPORT: Heavy expanded title right of the red rule; a short summary of what the site is (the user's addition); dates, venue and partners on one ruled record line; then the materials ledger (No. in the margin, Entry, Part, Status). No hero image.
+FORM: Dealer's stock book, #2 of the grounded list, user's pick from the safer hand; seed 781d0acb.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+
+<header id="title-block-header" class="quarto-title-block ledger-head">
+<p class="ledger-gutter" aria-hidden="true">002</p>
+<h1 class="title display-7">Preprocessing Data</h1>
+<p class="description">Python, from raw text to structured data, and preparing data for analysis.</p>
+<dl class="ledger-record">
+<div><dt>Entry</dt><dd>No. 002</dd></div>
+<div><dt>Part</dt><dd>Workflow, step 2 of 4</dd></div>
+</dl>
+<nav class="part-index" aria-labelledby="part-index-label">
+<p class="part-index-label" id="part-index-label">In this section</p>
+<ol>
+<li><a href="#python"><span class="pi-title">Python</span><span class="pi-note">What Python is, generative AI for coding, writing good prompts</span></a></li>
+<li><a href="#raw-text"><span class="pi-title">From raw text to structured data</span><span class="pi-note">Data structure and natural language processing</span></a></li>
+<li><a href="#data-preprocessing"><span class="pi-title">Data preprocessing</span><span class="pi-note">Clean, normalize, harmonize, reconcile</span></a></li>
+</ol>
+</nav>
+</header>
+<figure class="plate figure">
+<img src="../images/plates/preprocessing-1600.webp" srcset="../images/plates/preprocessing-960.webp 960w, ../images/plates/preprocessing-1600.webp 1600w" sizes="(min-width: 80rem) 66rem, (min-width: 45rem) calc(100vw - 12rem), calc(100vw - 4rem)" width="1600" height="995" alt="Women dressed in white ironing and folding linen at long tables in a bright workroom; in the foreground an older woman talks with a young newcomer." decoding="async" fetchpriority="high" class="figure-img">
+<figcaption>Ignacio Díaz Olano, <em>Las planchadoras</em> (The Ironing Women), 1895. Museo de Bellas Artes de Álava, Vitoria-Gasteiz (Diputación Foral de Álava).</figcaption>
+</figure>
+<section class="plate-record" aria-labelledby="plate-record">
+<h2 id="plate-record">Record of the painting</h2>
+<dl class="record-grid">
+<div><dt>Artist</dt><dd>Ignacio Díaz Olano <span class="life">(1860–1937)</span></dd></div>
+<div><dt>Title</dt><dd><em>Las planchadoras</em> (The Ironing Women)</dd></div>
+<div><dt>Date</dt><dd>1895</dd></div>
+<div><dt>Medium</dt><dd>Oil on canvas, 90 × 142 cm</dd></div>
+<div><dt>Collection</dt><dd>Museo de Bellas Artes de Álava, Vitoria-Gasteiz (Diputación Foral de Álava)</dd></div>
+<div><dt>Number</dt><dd>Inv. 3390</dd></div>
+<div><dt>Rights</dt><dd>Public domain.</dd></div>
+<div><dt>Image</dt><dd>Museo de Bellas Artes de Álava, via Museotik</dd></div>
+</dl>
+<div class="prov" data-view="text">
+<div class="prov-head">
+<h3 id="provenance">Provenance</h3>
+<div class="prov-switch" role="group" aria-label="Show provenance as">
+<button type="button" data-view="text" aria-pressed="true">Text</button>
+<button type="button" data-view="table" aria-pressed="false">Table</button>
+</div>
+</div>
+<p class="prov-text">Acquired by Felipe Arrieta, Vitoria, 1895; collection of María Luisa Gortázar, Vitoria; collection of Juan Celaya Letamendi, Vitoria-Gasteiz; deposited by the Fundación Juan Celaya Letamendi with the Diputación Foral de Álava, 2018; transferred to the Diputación Foral de Álava in payment of tax debts (dación), 2022</p>
+<table class="prov-table">
+<caption>The same provenance, one event per row</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Holder</th><th scope="col">Place</th></tr></thead>
+<tbody>
+<tr><td>1895</td><td>Acquisition</td><td>Felipe Arrieta</td><td>Vitoria</td></tr>
+<tr><td>—</td><td>Collection</td><td>María Luisa Gortázar</td><td>Vitoria</td></tr>
+<tr><td>—</td><td>Collection</td><td>Juan Celaya Letamendi</td><td>Vitoria-Gasteiz</td></tr>
+<tr><td>2018</td><td>Deposit</td><td>Fundación Juan Celaya Letamendi, with the Diputación Foral de Álava</td><td>Vitoria-Gasteiz</td></tr>
+<tr><td>2022</td><td>Payment in kind of tax debts (dación)</td><td>Diputación Foral de Álava</td><td>Vitoria-Gasteiz</td></tr>
+</tbody>
+</table>
+<p class="prov-source">Translated from the holding museum's record: <a href="https://museotik.euskadi.eus/coleccion/-/autoria-diaz-ruiz-de-olano-ignacio/titulo-las-planchadoras/objeto-pintura/museotik-ca-334201/">Museotik, Las planchadoras</a>.</p>
+</div>
+</section>
+
+
+
+<section id="python" class="level2">
+<h2 data-anchor-id="python">Python</h2>
+<section id="agenda" class="level3">
+<h3 data-anchor-id="agenda">Agenda</h3>
+<div class="ledger-list">
+<p>What is Python?</p>
+<p>Understanding Python as a Language</p>
+<p>Why Generative AI is Helpful for Coding Purposes</p>
+<p>Writing Good Prompts</p>
+<p>How Large Language Models Work</p>
+</div>
+</section>
+<section id="slides" class="level3">
+<h3 data-anchor-id="slides">Slides</h3>
+<figure class="slides-frame figure"><figcaption class="slides-head"><span class="sh-mark" aria-hidden="true"></span><span class="sh-title">Python</span><span class="sh-actions"><a href="https://docs.google.com/presentation/d/1Iz1n67-ilSYHfM4YD6yWB-7uOr5N9KkDXz4sqPWUU4o/present" target="_blank" rel="noopener">Present</a><a href="https://docs.google.com/presentation/d/1Iz1n67-ilSYHfM4YD6yWB-7uOr5N9KkDXz4sqPWUU4o/edit?usp=sharing" target="_blank" rel="noopener">Google Slides</a></span></figcaption><div class="slides-viewport"><iframe src="https://docs.google.com/presentation/d/1Iz1n67-ilSYHfM4YD6yWB-7uOr5N9KkDXz4sqPWUU4o/embed?start=false&amp;loop=false" title="Python slides" loading="lazy" allowfullscreen=""></iframe></div></figure>
+</section>
+<section id="other-coding-environments" class="level3">
+<h3 data-anchor-id="other-coding-environments">Other coding environments</h3>
+<div class="link-list">
+<ul>
+<li><a href="https://code.visualstudio.com/docs/python/python-tutorial">Visual Studio Code Tutorial</a></li>
+</ul>
+</div>
+</section>
+<section id="resources" class="level3">
+<h3 data-anchor-id="resources">Resources</h3>
+<div class="link-list">
+<ul>
+<li><a href="https://colab.research.google.com/">Google Colab</a></li>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+<li><a href="https://programminghistorian.org/">Programming Historian</a></li>
+<li><a href="https://docs.python.org/3/">Python Documentation</a></li>
+<li><a href="https://www.python.org/">Python Official Website</a></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="raw-text" class="level2">
+<h2 data-anchor-id="raw-text">From raw text to structured data</h2>
+<section id="agenda-1" class="level3">
+<h3 data-anchor-id="agenda-1">Agenda</h3>
+<div class="ledger-list">
+<p>Data Structure</p>
+<p>Natural Language Processing</p>
+</div>
+</section>
+<section id="slides-1" class="level3">
+<h3 data-anchor-id="slides-1">Slides</h3>
+<figure class="slides-frame figure"><figcaption class="slides-head"><span class="sh-mark" aria-hidden="true"></span><span class="sh-title">From raw text to structured data</span><span class="sh-actions"><a href="https://docs.google.com/presentation/d/10yLVg9GxIMRxMdG3ea64M2LmDnePX2DET9Ul-X4fq-s/present" target="_blank" rel="noopener">Present</a><a href="https://docs.google.com/presentation/d/10yLVg9GxIMRxMdG3ea64M2LmDnePX2DET9Ul-X4fq-s/edit?usp=sharing" target="_blank" rel="noopener">Google Slides</a></span></figcaption><div class="slides-viewport"><iframe src="https://docs.google.com/presentation/d/10yLVg9GxIMRxMdG3ea64M2LmDnePX2DET9Ul-X4fq-s/embed?start=false&amp;loop=false" title="From raw text to structured data slides" loading="lazy" allowfullscreen=""></iframe></div></figure>
+</section>
+<section id="datasets" class="level3">
+<h3 data-anchor-id="datasets">Datasets</h3>
+<div class="datasets-card"><span class="dc-mark" aria-hidden="true"></span><div class="dc-body"><p class="dc-title">Workshop datasets</p>
+<p>The provenance records we work with in this session, in one shared folder. Download them before you start the exercises.</p>
+<a class="datasets-button" href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" target="_blank" rel="noopener">Open the folder</a></div></div>
+</section>
+<section id="code" class="level3">
+<h3 data-anchor-id="code">Code</h3>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Upload the CSV and load it with pandas</span></summary><div class="cs-body">
+<p>We work in Google Colab. Before running the code, upload the dataset to your notebook: download <code>2_momi_subset.csv</code> from the datasets folder above, click the folder icon in Colab’s left sidebar, then the upload icon, and choose the file. Colab deletes uploaded files when the session ends, so upload it again if you come back later.</p>
+<p>The code imports pandas, a Python library for working with tables, under the short name <code>pd</code>. It then reads the CSV into a table called <code>df</code> (short for <em>DataFrame</em>, pandas’ name for a table) and shows its first five rows.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load pandas, the library for working with tables, under the short name pd</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the uploaded CSV file into a table called df</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"2_momi_subset.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the first five rows to check that the file loaded correctly</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Make a subset with the ID and the provenance</span></summary><div class="cs-body">
+<p>The table has many columns, but for this exercise we only need two: <code>MOMI_id</code>, which identifies each artwork, and <code>provenance</code>, the text we will turn into structured data. We keep just those two in a new, smaller table called <code>subset</code>, so we can always trace each provenance text back to its artwork through its ID.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pick the two columns we need, by name, from the full table df.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># .copy() makes subset a separate table, so changing it later leaves df untouched.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>subset <span class="op">=</span> df[[<span class="st">"MOMI_id"</span>, <span class="st">"provenance"</span>]].copy()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the first five rows to check the result</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>subset.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Split each provenance text into events</span></summary><div class="cs-body">
+<p>A provenance text lists the owners of a work one after the other. Each owner or change of hands is one <em>event</em>, and events are separated by a semicolon (the work passed directly to the next owner) or a full stop (there is a gap in what we know). We cut the text at every <code>;</code> and <code>.</code>, but not at the full stops of abbreviations such as <em>M.</em>, <em>Co.</em> or <em>Feb.</em>: spaCy’s tokenizer recognizes these and keeps them inside the event. First we remove HTML tags and the notes in square brackets, which have full stops of their own.</p>
+<p>Every event gets an id built from the MoMI id, so it is unique and can always be traced back to its artwork: <code>MOMI_854_E01</code>, <code>MOMI_854_E02</code> and so on.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> spacy</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># A blank English model: it only cuts text into words and knows abbreviations such as "Co." and "Feb."</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>tokenizer <span class="op">=</span> spacy.blank(<span class="st">"en"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove the parts of the text that are not provenance events</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean(text):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"&lt;</span><span class="pp">[^&gt;]</span><span class="op">+</span><span class="vs">&gt;"</span>, <span class="st">""</span>, text)      <span class="co"># HTML tags, e.g. &lt;i&gt;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\[</span><span class="pp">[^</span><span class="ch">\]</span><span class="pp">]</span><span class="op">*</span><span class="ch">\]</span><span class="vs">"</span>, <span class="st">""</span>, text)   <span class="co"># notes in square brackets, e.g. [1] or [Joyant 1926]</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> text.replace(<span class="st">"’"</span>, <span class="st">"'"</span>)            <span class="co"># curly apostrophe -&gt; straight, e.g. Christie's</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, text).strip() <span class="co"># double spaces -&gt; one space</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Cut one provenance text into events at every ";" and "." that stands on its own</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> split_into_events(text):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    events, current <span class="op">=</span> [], <span class="st">""</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> token <span class="kw">in</span> tokenizer(clean(text)):</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> token.text <span class="kw">in</span> (<span class="st">";"</span>, <span class="st">"."</span>):           <span class="co"># end of an event</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            events.append(current)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>            current <span class="op">=</span> <span class="st">""</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            current <span class="op">+=</span> token.text_with_ws      <span class="co"># keep adding words to the current event</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    events.append(current)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [e.strip(<span class="st">" ,"</span>) <span class="cf">for</span> e <span class="kw">in</span> events <span class="cf">if</span> e.strip(<span class="st">" ,"</span>)]  <span class="co"># drop empty pieces</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"># One row per event, with an id built from the MoMI id: MOMI_854_E01, MOMI_854_E02 ...</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, record <span class="kw">in</span> subset.iterrows():</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n, text <span class="kw">in</span> <span class="bu">enumerate</span>(split_into_events(record[<span class="st">"provenance"</span>]), start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        rows.append({</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>            <span class="st">"MOMI_id"</span>: record[<span class="st">"MOMI_id"</span>],</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>            <span class="st">"prov_event_id"</span>: <span class="ss">f"</span><span class="sc">{</span>record[<span class="st">'MOMI_id'</span>]<span class="sc">}</span><span class="ss">_E</span><span class="sc">{</span>n<span class="sc">:02d}</span><span class="ss">"</span>,</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>            <span class="st">"event_text"</span>: text,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>events <span class="op">=</span> pd.DataFrame(rows)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>events</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Check the events for cutting mistakes</span></summary><div class="cs-body">
+<p>The computer cuts at every full stop it does not recognize as an abbreviation, so some events are cut in the wrong place. Three signs point to a mistake: an event of only one or two words, a bracket that opens and does not close, and an event that starts with a number. This cell adds a <code>check</code> column and shows only the events that need a look. Read each one next to the original provenance text before deciding what to do.</p>
+<p>In this dataset it finds four pieces: <em>stock no.</em> was taken for the end of an event.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Signs that an event may have been cut in the wrong place</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_event(text):</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    problems <span class="op">=</span> []</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(text.split()) <span class="op">&lt;</span> <span class="dv">3</span>:                  <span class="co"># fewer than three words</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        problems.append(<span class="st">"very short"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> text.count(<span class="st">"("</span>) <span class="op">!=</span> text.count(<span class="st">")"</span>):     <span class="co"># a "(" without its ")"</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        problems.append(<span class="st">"bracket not closed"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> text[<span class="dv">0</span>].isdigit():                      <span class="co"># first character is a number</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        problems.append(<span class="st">"starts with a number"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">", "</span>.join(problems)                 <span class="co"># empty when nothing looks wrong</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the checks on every event and write the result in a new column</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>events[<span class="st">"check"</span>] <span class="op">=</span> events[<span class="st">"event_text"</span>].<span class="bu">apply</span>(check_event)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Show only the events that need a look</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>events[events[<span class="st">"check"</span>] <span class="op">!=</span> <span class="st">""</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Fix the events</span></summary><div class="cs-body">
+<p>Write the ids of the events that were cut too early in <code>join_with_next</code>: each one is joined to the piece that follows it. Write any text you want to correct by hand in <code>corrections</code>. The two lists below hold the fixes for this dataset; for your own data, replace them with yours. The ids are then numbered again so they have no gaps, and the <code>check</code> column should now be empty.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Events that were cut too early: each one is joined to the event that follows it</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>join_with_next <span class="op">=</span> [<span class="st">"MOMI_1310_E01"</span>, <span class="st">"MOMI_1310_E04"</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Events whose text you want to correct by hand: "event id": "corrected text"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>corrections <span class="op">=</span> {</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MOMI_854_E04"</span>: <span class="st">"sold to M. Knoedler &amp; Co., 23 July 1929, until 1937"</span>,  <span class="co"># the source repeats "23"</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>fixed <span class="op">=</span> events.copy()  <span class="co"># work on a copy, so this cell can be run again safely</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> event_id <span class="kw">in</span> join_with_next:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> fixed.index[fixed[<span class="st">"prov_event_id"</span>] <span class="op">==</span> event_id][<span class="dv">0</span>]                          <span class="co"># row of the event</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    fixed.loc[i, <span class="st">"event_text"</span>] <span class="op">+=</span> <span class="st">". "</span> <span class="op">+</span> fixed.loc[i <span class="op">+</span> <span class="dv">1</span>, <span class="st">"event_text"</span>]             <span class="co"># add back the "." and the next piece</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    fixed <span class="op">=</span> fixed.drop(index<span class="op">=</span>i <span class="op">+</span> <span class="dv">1</span>)                                                 <span class="co"># remove the piece we just joined</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> event_id, text <span class="kw">in</span> corrections.items():</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    fixed.loc[fixed[<span class="st">"prov_event_id"</span>] <span class="op">==</span> event_id, <span class="st">"event_text"</span>] <span class="op">=</span> text</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Number the events again so the ids have no gaps: MOMI_1310_E01, _E02, _E03 ...</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>fixed <span class="op">=</span> fixed.reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>fixed[<span class="st">"prov_event_id"</span>] <span class="op">=</span> fixed[<span class="st">"MOMI_id"</span>] <span class="op">+</span> <span class="st">"_E"</span> <span class="op">+</span> (fixed.groupby(<span class="st">"MOMI_id"</span>).cumcount() <span class="op">+</span> <span class="dv">1</span>).astype(<span class="bu">str</span>).<span class="bu">str</span>.zfill(<span class="dv">2</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>fixed[<span class="st">"check"</span>] <span class="op">=</span> fixed[<span class="st">"event_text"</span>].<span class="bu">apply</span>(check_event)  <span class="co"># check again: this column should now be empty</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>fixed</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Turn each event into columns</span></summary><div class="cs-body">
+<p>Now we read each event with spaCy’s English model, which recognizes people (<code>PERSON</code>), organizations (<code>ORG</code>), places (<code>GPE</code>, <code>LOC</code>) and dates (<code>DATE</code>). The model learned English from news articles and does not know many art-world names, so we first teach it some names and patterns. Then each event becomes one row: the MoMI id, the event id, the event text, party 1, the method of transfer, party 2 (and party 3 and more if an event names more parties), the location and the date.</p>
+<p>The code only fills in what the event says. In <em>sold to Edith Wetmore</em>, only the buyer is named, so Edith Wetmore goes in party 2 and party 1 stays empty: we do not guess who the seller was. The result is a first draft. Read it against the event text: when a name is missed or wrong, add it to the patterns or to <code>NOT_PARTIES</code> and run the cell again.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the small English model: it finds people (PERSON), organizations (ORG), places (GPE, LOC) and dates (DATE)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    nlp <span class="op">=</span> spacy.load(<span class="st">"en_core_web_sm"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">OSError</span>:                                                          <span class="co"># not installed yet: download it once</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    spacy.cli.download(<span class="st">"en_core_web_sm"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    nlp <span class="op">=</span> spacy.load(<span class="st">"en_core_web_sm"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Teach it names and patterns it does not know (add your own when you find mistakes)</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"entity_ruler"</span> <span class="kw">in</span> nlp.pipe_names:</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    nlp.remove_pipe(<span class="st">"entity_ruler"</span>)                                      <span class="co"># lets you run the cell again</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>ruler <span class="op">=</span> nlp.add_pipe(<span class="st">"entity_ruler"</span>, before<span class="op">=</span><span class="st">"ner"</span>, config<span class="op">=</span>{<span class="st">"overwrite_ents"</span>: <span class="va">True</span>})</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>ruler.add_patterns([</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"PERSON"</span>, <span class="st">"pattern"</span>: <span class="st">"the artist"</span>},</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"PERSON"</span>, <span class="st">"pattern"</span>: <span class="st">"Gertrude Stein"</span>},</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"PERSON"</span>, <span class="st">"pattern"</span>: <span class="st">"Edith Wetmore"</span>},</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"PERSON"</span>, <span class="st">"pattern"</span>: <span class="st">"Mrs. Charles Sherwood Payson"</span>},</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"PERSON"</span>, <span class="st">"pattern"</span>: <span class="st">"Mr. and Mrs. Worcester"</span>},</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"PERSON"</span>, <span class="st">"pattern"</span>: <span class="st">"Alphonse Kann"</span>},</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: <span class="st">"Bernheim-Jeune"</span>},</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: <span class="st">"ERR"</span>},</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: <span class="st">"Einsatzstab Reichsleiter Rosenberg"</span>},</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: <span class="st">"Commission de récupération artistique"</span>},</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"GPE"</span>, <span class="st">"pattern"</span>: <span class="st">"Saint-Germain-en-Laye"</span>},</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"GPE"</span>, <span class="st">"pattern"</span>: <span class="st">"Carnoustie"</span>},</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># firms: "M. Knoedler &amp; Co.", "Thomas Justice &amp; Sons", "M. Knoedler and Company"</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: [{<span class="st">"IS_TITLE"</span>: <span class="va">True</span>, <span class="st">"OP"</span>: <span class="st">"+"</span>}, {<span class="st">"LOWER"</span>: {<span class="st">"IN"</span>: [<span class="st">"&amp;"</span>, <span class="st">"and"</span>]}},</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>                                 {<span class="st">"LOWER"</span>: {<span class="st">"IN"</span>: [<span class="st">"co"</span>, <span class="st">"co."</span>, <span class="st">"company"</span>, <span class="st">"sons"</span>]}}]},</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># galleries and museums: "Galerie Beyeler", "Art Institute of Chicago"</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: [{<span class="st">"TEXT"</span>: {<span class="st">"REGEX"</span>: <span class="st">"^[A-Z]"</span>}, <span class="st">"OP"</span>: <span class="st">"*"</span>},</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>                                 {<span class="st">"TEXT"</span>: {<span class="st">"IN"</span>: [<span class="st">"Gallery"</span>, <span class="st">"Galleries"</span>, <span class="st">"Galerie"</span>, <span class="st">"Museum"</span>, <span class="st">"Institute"</span>]}},</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>                                 {<span class="st">"LOWER"</span>: <span class="st">"of"</span>, <span class="st">"OP"</span>: <span class="st">"?"</span>}, {<span class="st">"IS_TITLE"</span>: <span class="va">True</span>, <span class="st">"OP"</span>: <span class="st">"*"</span>}]},</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># auction houses: "Christie's", "Sotheby's"</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"label"</span>: <span class="st">"ORG"</span>, <span class="st">"pattern"</span>: [{<span class="st">"TEXT"</span>: {<span class="st">"IN"</span>: [<span class="st">"Christie"</span>, <span class="st">"Sotheby"</span>]}}, {<span class="st">"TEXT"</span>: <span class="st">"'s"</span>}]},</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Words the model takes for names, but that are not parties (add your own)</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>NOT_PARTIES <span class="op">=</span> [<span class="st">"gift"</span>, <span class="st">"inc"</span>, <span class="st">"old master"</span>, <span class="st">"nazi"</span>]</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Key words for each method of transfer; the first method that matches wins</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>METHODS <span class="op">=</span> {</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"restitution"</span>:  [<span class="st">"restitute"</span>, <span class="st">"restitution"</span>, <span class="st">"return"</span>],</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"confiscation"</span>: [<span class="st">"confiscate"</span>, <span class="st">"seize"</span>, <span class="st">"loot"</span>],</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"exchange"</span>:     [<span class="st">"trade"</span>, <span class="st">"exchange"</span>],</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"auction"</span>:      [<span class="st">"auction"</span>, <span class="st">"lot"</span>, <span class="st">"christie"</span>, <span class="st">"sotheby"</span>],</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bequest"</span>:      [<span class="st">"bequeath"</span>, <span class="st">"bequest"</span>],</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">"inheritance"</span>:  [<span class="st">"descent"</span>, <span class="st">"inheritance"</span>, <span class="st">"inherit"</span>],</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gift"</span>:         [<span class="st">"gift"</span>, <span class="st">"give"</span>, <span class="st">"donate"</span>],</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">"purchase"</span>:     [<span class="st">"sell"</span>, <span class="st">"purchase"</span>, <span class="st">"buy"</span>, <span class="st">"francs"</span>, <span class="st">"dollars"</span>, <span class="st">"pounds"</span>],</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_method(doc):</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    words <span class="op">=</span> {token.lemma_.lower() <span class="cf">for</span> token <span class="kw">in</span> doc}                      <span class="co"># dictionary form: "sold" -&gt; "sell"</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"part of a lot"</span> <span class="kw">in</span> doc.text:</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>        words.discard(<span class="st">"lot"</span>)                                             <span class="co"># "part of a lot" is not an auction</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> method, keywords <span class="kw">in</span> METHODS.items():</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> words <span class="op">&amp;</span> <span class="bu">set</span>(keywords):                                        <span class="co"># any key word in the event?</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> method</span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">""</span></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove what would be read as a party or a date by mistake</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare(text):</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\(</span><span class="dv">\s</span><span class="op">*</span><span class="dv">\d</span><span class="op">{4}</span><span class="dv">\s</span><span class="op">*</span><span class="vs">-</span><span class="dv">\s</span><span class="op">*</span><span class="dv">\d</span><span class="op">{4}</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\)</span><span class="vs">"</span>, <span class="st">""</span>, text)            <span class="co"># life dates, e.g. (1874-1946)</span></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\(</span><span class="vs">stock</span><span class="pp">[^)]</span><span class="op">*</span><span class="ch">\)</span><span class="vs">"</span>, <span class="st">""</span>, text)                           <span class="co"># dealer notes, e.g. (stock no. 15701, as ...)</span></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>QUALIFIERS <span class="op">=</span> [<span class="st">"by"</span>, <span class="st">"until"</span>, <span class="st">"from"</span>, <span class="st">"before"</span>, <span class="st">"after"</span>, <span class="st">"ca"</span>, <span class="st">"circa"</span>]   <span class="co"># words that change a date's meaning</span></span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, event <span class="kw">in</span> fixed.iterrows():</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>    doc <span class="op">=</span> nlp(prepare(event[<span class="st">"event_text"</span>]))</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>    party_ents <span class="op">=</span> [ent <span class="cf">for</span> ent <span class="kw">in</span> doc.ents <span class="cf">if</span> ent.label_ <span class="kw">in</span> (<span class="st">"PERSON"</span>, <span class="st">"ORG"</span>) <span class="kw">and</span> ent.text.lower() <span class="kw">not</span> <span class="kw">in</span> NOT_PARTIES]</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>    parties   <span class="op">=</span> [ent.text <span class="cf">for</span> ent <span class="kw">in</span> party_ents]</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>    locations <span class="op">=</span> <span class="bu">list</span>(<span class="bu">dict</span>.fromkeys(ent.text <span class="cf">for</span> ent <span class="kw">in</span> doc.ents <span class="cf">if</span> ent.label_ <span class="kw">in</span> (<span class="st">"GPE"</span>, <span class="st">"LOC"</span>)))  <span class="co"># each place once</span></span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>    method <span class="op">=</span> find_method(doc)</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "sold to X": X receives the work and the seller is not named, so party 1 stays empty</span></span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> method <span class="kw">and</span> party_ents <span class="kw">and</span> <span class="st">"to"</span> <span class="kw">in</span> [t.lower_ <span class="cf">for</span> t <span class="kw">in</span> doc[:party_ents[<span class="dv">0</span>].start]]:</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>        parties.insert(<span class="dv">0</span>, <span class="st">""</span>)</span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a>    dates <span class="op">=</span> []</span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ent <span class="kw">in</span> doc.ents:</span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ent.label_ <span class="op">==</span> <span class="st">"DATE"</span> <span class="kw">and</span> re.search(<span class="vs">r"</span><span class="dv">\b</span><span class="vs">1</span><span class="pp">[5-9]</span><span class="dv">\d\d\b</span><span class="cf">|</span><span class="dv">\b</span><span class="vs">20</span><span class="dv">\d\d\b</span><span class="vs">"</span>, ent.text):  <span class="co"># dates with a year</span></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a>            word_before <span class="op">=</span> doc[ent.start <span class="op">-</span> <span class="dv">1</span>].lower_ <span class="cf">if</span> ent.start <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>            dates.append(<span class="ss">f"</span><span class="sc">{</span>word_before<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>ent<span class="sc">.</span>text<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> word_before <span class="kw">in</span> QUALIFIERS <span class="cf">else</span> ent.text)</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {<span class="st">"MOMI_id"</span>: event[<span class="st">"MOMI_id"</span>], <span class="st">"prov_event_id"</span>: event[<span class="st">"prov_event_id"</span>], <span class="st">"event_text"</span>: event[<span class="st">"event_text"</span>]}</span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n, party <span class="kw">in</span> <span class="bu">enumerate</span>(parties, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a>        row[<span class="ss">f"party_</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> party                                        <span class="co"># party_1, party_2, party_3 ...</span></span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">"method"</span>] <span class="op">=</span> method</span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">"location"</span>] <span class="op">=</span> <span class="st">"; "</span>.join(locations)</span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">"date"</span>] <span class="op">=</span> <span class="st">"; "</span>.join(dates)</span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a>    rows.append(row)</span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a>structured <span class="op">=</span> pd.DataFrame(rows).fillna(<span class="st">""</span>)</span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a><span class="co"># Order the columns: MoMI id, event id, text, party 1, method, party 2, any further parties, location, date</span></span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a>party_columns <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> structured.columns <span class="cf">if</span> c.startswith(<span class="st">"party_"</span>)]</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>party_columns.sort(key<span class="op">=</span><span class="kw">lambda</span> c: <span class="bu">int</span>(c.split(<span class="st">"_"</span>)[<span class="dv">1</span>]))</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>structured <span class="op">=</span> structured[[<span class="st">"MOMI_id"</span>, <span class="st">"prov_event_id"</span>, <span class="st">"event_text"</span>, party_columns[<span class="dv">0</span>], <span class="st">"method"</span>, <span class="op">*</span>party_columns[<span class="dv">1</span>:], <span class="st">"location"</span>, <span class="st">"date"</span>]]</span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a>structured</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Find the parties: individuals and cultural entities</span></summary><div class="cs-body">
+<p>The last table lists the parties named in each artwork’s provenance, of two types: <strong>individuals</strong> (people) and <strong>cultural entities</strong> (dealers, galleries, museums, auction houses and other institutions). Every different name gets its own <code>party_id</code>, which does not depend on the artwork: the same name has the same id wherever it appears, so you can follow one dealer across many works.</p>
+<p>Look at the names for Knoedler: <em>M. Knoedler &amp; Co.</em>, <em>Knoedler</em>, <em>M. Knoedler and Company</em> and <em>Knoedler &amp; Co.</em> are one firm with four ids. Bringing them together under one id is the next step, reconciliation, in Data preprocessing.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two types of party: a person is an individual, an organization is a cultural entity</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>TYPES <span class="op">=</span> {<span class="st">"PERSON"</span>: <span class="st">"individual"</span>, <span class="st">"ORG"</span>: <span class="st">"cultural entity"</span>}</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, event <span class="kw">in</span> fixed.iterrows():</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ent <span class="kw">in</span> nlp(prepare(event[<span class="st">"event_text"</span>])).ents:                  <span class="co"># every name spaCy finds in the event</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ent.label_ <span class="kw">in</span> TYPES <span class="kw">and</span> ent.text.lower() <span class="kw">not</span> <span class="kw">in</span> NOT_PARTIES:  <span class="co"># keep people and organizations only</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>            rows.append({<span class="st">"MOMI_id"</span>: event[<span class="st">"MOMI_id"</span>], <span class="st">"party_name"</span>: ent.text, <span class="st">"party_type"</span>: TYPES[ent.label_]})</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>parties <span class="op">=</span> pd.DataFrame(rows).drop_duplicates().reset_index(drop<span class="op">=</span><span class="va">True</span>)   <span class="co"># each name once per artwork</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Every different name gets its own id, the same in every artwork where it appears</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>ids <span class="op">=</span> {name: <span class="ss">f"PARTY_</span><span class="sc">{</span>n<span class="sc">:03d}</span><span class="ss">"</span> <span class="cf">for</span> n, name <span class="kw">in</span> <span class="bu">enumerate</span>(parties[<span class="st">"party_name"</span>].unique(), start<span class="op">=</span><span class="dv">1</span>)}</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>parties[<span class="st">"party_id"</span>] <span class="op">=</span> parties[<span class="st">"party_name"</span>].<span class="bu">map</span>(ids)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>parties <span class="op">=</span> parties[[<span class="st">"MOMI_id"</span>, <span class="st">"party_id"</span>, <span class="st">"party_name"</span>, <span class="st">"party_type"</span>]]</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>parties</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+<details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Save and download the tables</span></summary><div class="cs-body">
+<p>This cell saves the three result tables as CSV files and puts all three in one Excel file, each table in its own sheet. Colab then downloads the four files to your computer, usually to your <em>Downloads</em> folder. Your browser may ask permission to download several files at once: click <em>Allow</em>. If a file does not arrive, open the folder icon in Colab’s left sidebar, right-click the file and choose <em>Download</em>. Colab deletes the files when the session ends, so download them before you close the notebook.</p>
+<p>All tables start with <code>MOMI_id</code>, so they can be joined together and linked back to the artwork.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The tables to save: a name for each file, and the table itself</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tables <span class="op">=</span> {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"events"</span>: fixed.drop(columns<span class="op">=</span><span class="st">"check"</span>),      <span class="co"># the checked events, without the check column</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"events_structured"</span>: structured,            <span class="co"># one row per event: parties, method, location, date</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"parties"</span>: parties,                         <span class="co"># individuals and cultural entities, with their ids</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Save each table as a CSV file; utf-8-sig keeps accents such as é readable in Excel</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, table <span class="kw">in</span> tables.items():</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    table.to_csv(<span class="ss">f"momi_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Save all tables in one Excel file, each table in its own sheet</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"momi_results.xlsx"</span>) <span class="im">as</span> excel:</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, table <span class="kw">in</span> tables.items():</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        table.to_excel(excel, sheet_name<span class="op">=</span>name, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Download the files from Colab to your computer, one by one</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> files</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> tables:</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    files.download(<span class="ss">f"momi_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.csv"</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>files.download(<span class="st">"momi_results.xlsx"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></details>
+</section>
+</section>
+<section id="data-preprocessing" class="level2">
+<h2 data-anchor-id="data-preprocessing">Data preprocessing</h2>
+<section id="agenda-2" class="level3">
+<h3 data-anchor-id="agenda-2">Agenda</h3>
+<div class="ledger-list">
+<p>Clean</p>
+<p>Normalize</p>
+<p>Harmonize</p>
+<p>Reconcile</p>
+</div>
+</section>
+<section id="slides-2" class="level3">
+<h3 data-anchor-id="slides-2">Slides</h3>
+<figure class="slides-frame figure"><figcaption class="slides-head"><span class="sh-mark" aria-hidden="true"></span><span class="sh-title">Data preprocessing</span><span class="sh-actions"><a href="https://docs.google.com/presentation/d/1joG-8zGG7bv5-TjtUdpNX2QtP79pt7_kxb5QIN3BIUs/present" target="_blank" rel="noopener">Present</a><a href="https://docs.google.com/presentation/d/1joG-8zGG7bv5-TjtUdpNX2QtP79pt7_kxb5QIN3BIUs/edit?usp=sharing" target="_blank" rel="noopener">Google Slides</a></span></figcaption><div class="slides-viewport"><iframe src="https://docs.google.com/presentation/d/1joG-8zGG7bv5-TjtUdpNX2QtP79pt7_kxb5QIN3BIUs/embed?start=false&amp;loop=false" title="Data preprocessing slides" loading="lazy" allowfullscreen=""></iframe></div></figure>
+</section>
+<section id="sources" class="level3">
+<h3 data-anchor-id="sources">Sources</h3>
+<div class="link-list">
+<ul>
+<li><a href="https://openrefine.org/">OpenRefine</a></li>
+<li><a href="https://www.gida-global.org/">CARE Principles for Indigenous Data Governance</a> — Global Indigenous Data Alliance</li>
+<li><a href="https://cidoc-crm.org/Version/version-7.3">CIDOC-CRM, Version 7.3</a> — CIDOC CRM Special Interest Group</li>
+<li><a href="https://www.getty.edu/research/tools/vocabularies/">Getty Vocabularies (AAT, ULAN, TGN)</a> — Getty Research Institute</li>
+<li><a href="https://linked.art/">Linked Art</a> — Linked Art Community</li>
+<li><a href="https://doi.org/10.1038/sdata.2016.18">The FAIR Guiding Principles for Scientific Data Management and Stewardship</a> — Wilkinson et al.</li>
+<li><a href="https://viaf.org/">The Virtual International Authority File (VIAF)</a></li>
+<li><a href="https://www.wikidata.org/">Wikidata</a> — A Free and Open Knowledge Base</li>
+</ul>
+</div>
+
+
+<nav class="carry-forward" aria-label="Neighboring entries"><div class="carry carry-prev"><a href="structuring-data.html"><span class="carry-label">Brought forward</span><span class="carry-entry"><span class="carry-no">001</span> Knowledge Design</span></a></div><div class="carry carry-next"><a href="analysing-data.html"><span class="carry-label">Carried forward</span><span class="carry-entry"><span class="carry-no">003</span> Analyzing Data</span></a></div></nav>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Provenance switch: the museum's sentence and the same record as a table.
+// Each clause of the sentence and its table row share a view-transition name,
+// so where the browser supports it the clause travels into its row.
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('.prov').forEach((prov, p) => {
+    const text = prov.querySelector('.prov-text');
+    const rows = [...prov.querySelectorAll('.prov-table tbody tr')];
+    const buttons = [...prov.querySelectorAll('.prov-switch button')];
+
+    const clauses = text.textContent.trim().split(/;\s*/);
+    text.textContent = '';
+    clauses.forEach((clause, i) => {
+      const span = document.createElement('span');
+      span.className = 'clause';
+      span.textContent = clause;
+      span.style.viewTransitionName = `prov-${p}-${i}`;
+      text.append(span);
+      // The semicolons are where the sentence will split, so they are marked.
+      if (i < clauses.length - 1) {
+        const sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.textContent = ';';
+        text.append(sep, ' ');
+      }
+      if (rows[i]) rows[i].style.viewTransitionName = `prov-${p}-${i}`;
+    });
+
+    const apply = (view) => {
+      prov.dataset.view = view;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const view = button.dataset.view;
+        if (prov.dataset.view === view) return;
+        if (!document.startViewTransition || reduceMotion.matches) {
+          apply(view);
+          return;
+        }
+        document.documentElement.classList.add('prov-morphing');
+        const transition = document.startViewTransition(() => apply(view));
+        transition.finished.finally(() => document.documentElement.classList.remove('prov-morphing'));
+      });
+    });
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/codingprovenance\.org\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Coding Provenance Workshop — Licensed under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.<br> Reuse is encouraged — we happily promote changes of custody. Just be sure to write a good provenance record and cite this workshop.<br> <span class="footer-note">The painting reproductions are not covered by this license; see the credit with each one.</span></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://codingprovenance.org/participants/visualising-data.html</loc>
-    <lastmod>2026-11-24T10:37:08.244Z</lastmod>
+    <loc>https://codingprovenance.org/second-edition/visualising-data.html</loc>
+    <lastmod>2026-11-30T18:35:47.209Z</lastmod>
   </url>
   <url>
-    <loc>https://codingprovenance.org/participants/resources.html</loc>
-    <lastmod>2026-11-15T09:50:39.090Z</lastmod>
+    <loc>https://codingprovenance.org/second-edition/resources.html</loc>
+    <lastmod>2026-11-30T18:35:47.118Z</lastmod>
   </url>
   <url>
-    <loc>https://codingprovenance.org/participants/index.html</loc>
-    <lastmod>2026-11-24T10:37:08.244Z</lastmod>
+    <loc>https://codingprovenance.org/second-edition/index.html</loc>
+    <lastmod>2026-11-30T18:35:47.015Z</lastmod>
   </url>
   <url>
     <loc>https://codingprovenance.org/index.html</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://codingprovenance.org/access.html</loc>
-    <lastmod>2026-11-24T10:37:08.240Z</lastmod>
+    <lastmod>2026-11-30T18:35:50.327Z</lastmod>
   </url>
   <url>
     <loc>https://codingprovenance.org/about.html</loc>
@@ -37,15 +37,15 @@
     <lastmod>2026-11-24T10:37:08.241Z</lastmod>
   </url>
   <url>
-    <loc>https://codingprovenance.org/participants/analysing-data.html</loc>
-    <lastmod>2026-11-24T10:37:08.243Z</lastmod>
+    <loc>https://codingprovenance.org/second-edition/analysing-data.html</loc>
+    <lastmod>2026-11-30T18:35:46.962Z</lastmod>
   </url>
   <url>
-    <loc>https://codingprovenance.org/participants/preprocessing-data.html</loc>
-    <lastmod>2026-11-15T09:44:37.287Z</lastmod>
+    <loc>https://codingprovenance.org/second-edition/preprocessing-data.html</loc>
+    <lastmod>2026-11-30T23:45:13.840Z</lastmod>
   </url>
   <url>
-    <loc>https://codingprovenance.org/participants/structuring-data.html</loc>
-    <lastmod>2026-11-24T10:37:08.244Z</lastmod>
+    <loc>https://codingprovenance.org/second-edition/structuring-data.html</loc>
+    <lastmod>2026-11-30T18:35:47.165Z</lastmod>
   </url>
 </urlset>

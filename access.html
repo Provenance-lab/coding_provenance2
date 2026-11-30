@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Sign in to the participant area of the Coding Provenance Workshop, Second Edition.">
+<meta name="description" content="Sign in to the materials of the Coding Provenance Workshop, Second Edition.">
 
-<title>Participant area — Coding Provenance Workshop – Coding Provenance</title>
+<title>Second edition — Coding Provenance Workshop – Coding Provenance</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-feb992e12a6bcac4ef1dfc94bc16342a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-53d47d576a02a1ecc24eaa582aa87cde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -55,32 +55,32 @@ ul.task-list li input[type="checkbox"] {
 <script>
 document.documentElement.classList.add('js');
 // v1 participant gate. Not security: it keeps casual visitors out of
-// participants/, nothing more. The value is a PBKDF2-SHA256 hash of the
+// second-edition/, nothing more. The value is a PBKDF2-SHA256 hash of the
 // password (salt "coding-provenance-2026", 310000 iterations); see README.
 window.CP_ACCESS = '062700d22bef93b41f571f6d42141770156273d443aee65560a75a34b747d1ec';
 (function () {
   var path = location.pathname;
-  var at = path.indexOf('/participants/');
+  var at = path.indexOf('/second-edition/');
   if (at === -1) return;
   var token = null;
   try { token = sessionStorage.getItem('cp-access') || localStorage.getItem('cp-access'); } catch (e) {}
   if (token === window.CP_ACCESS) return;
-  var next = path.slice(at + '/participants/'.length) || 'index.html';
+  var next = path.slice(at + '/second-edition/'.length) || 'index.html';
   location.replace('../access.html?next=' + encodeURIComponent(next));
 })();
 </script>
-<meta name="theme-color" content="#f6f6f2">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="site_libs/bootstrap/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin="">
 
 
-<meta property="og:title" content="Participant area — Coding Provenance Workshop">
-<meta property="og:description" content="Sign in to the participant area of the Coding Provenance Workshop, Second Edition.">
+<meta property="og:title" content="Second edition — Coding Provenance Workshop">
+<meta property="og:description" content="Sign in to the materials of the Coding Provenance Workshop, Second Edition.">
 <meta property="og:image" content="https://codingprovenance.org/images/og-card.png">
 <meta property="og:site_name" content="Coding Provenance">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Participant area — Coding Provenance Workshop">
-<meta name="twitter:description" content="Sign in to the participant area of the Coding Provenance Workshop, Second Edition.">
+<meta name="twitter:title" content="Second edition — Coding Provenance Workshop">
+<meta name="twitter:description" content="Sign in to the materials of the Coding Provenance Workshop, Second Edition.">
 <meta name="twitter:image" content="https://codingprovenance.org/images/og-card.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -94,7 +94,7 @@ window.CP_ACCESS = '062700d22bef93b41f571f6d42141770156273d443aee65560a75a34b747
     <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./participants/index.html">
+    <a class="navbar-brand" href="./second-edition/index.html">
     <span class="navbar-title">Coding Provenance</span>
     </a>
   </div>
@@ -104,23 +104,23 @@ window.CP_ACCESS = '062700d22bef93b41f571f6d42141770156273d443aee65560a75a34b747
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./participants/structuring-data.html"> 
+    <a class="nav-link" href="./second-edition/structuring-data.html"> 
 <span class="menu-text">Knowledge Design</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./participants/preprocessing-data.html"> 
+    <a class="nav-link" href="./second-edition/preprocessing-data.html"> 
 <span class="menu-text">Preprocessing</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./participants/analysing-data.html"> 
+    <a class="nav-link" href="./second-edition/analysing-data.html"> 
 <span class="menu-text">Analyzing</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./participants/visualising-data.html"> 
+    <a class="nav-link" href="./second-edition/visualising-data.html"> 
 <span class="menu-text">Visualizing</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./participants/resources.html"> 
+    <a class="nav-link" href="./second-edition/resources.html"> 
 <span class="menu-text">Resources</span></a>
   </li>  
 </ul>
@@ -177,7 +177,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 <section class="gate" aria-labelledby="gate-title">
   <div class="gate-panel">
-    <h1 class="gate-title" id="gate-title">Participant area</h1>
+    <h1 class="gate-title" id="gate-title">Second edition</h1>
     <p class="gate-lede">Session links, readings and materials for the second edition, December 1–4, 2026. Enter the participant password to continue.</p>
 
     <form class="gate-form" novalidate="">
@@ -188,7 +188,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </div>
       <p class="gate-message" id="gate-message" role="status" aria-live="polite"></p>
       <label class="gate-remember"><input type="checkbox" name="remember" checked=""> Keep me signed in on this device</label>
-      <noscript><p class="gate-message">The participant area needs JavaScript.</p></noscript>
+      <noscript><p class="gate-message">The second-edition area needs JavaScript.</p></noscript>
     </form>
 
     <div class="rule-hatched" aria-hidden="true"></div>
