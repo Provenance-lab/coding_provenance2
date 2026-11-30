@@ -1,4 +1,6 @@
 ---
+aliases:
+  - ../participants/structuring-data.html
 title: "Knowledge Design"
 description: "How to organize provenance data into consistent, reusable structures."
 entry: "001"

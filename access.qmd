@@ -1,8 +1,8 @@
 ---
-title: "Participant area"
-pagetitle: "Participant area — Coding Provenance Workshop"
+title: "Second edition"
+pagetitle: "Second edition — Coding Provenance Workshop"
 hide-title-block: true
-description: "Sign in to the participant area of the Coding Provenance Workshop, Second Edition."
+description: "Sign in to the materials of the Coding Provenance Workshop, Second Edition."
 body-classes: public
 ---
 
@@ -16,7 +16,7 @@ body-classes: public
 
 <section class="gate" aria-labelledby="gate-title">
   <div class="gate-panel">
-    <h1 class="gate-title" id="gate-title">Participant area</h1>
+    <h1 class="gate-title" id="gate-title">Second edition</h1>
     <p class="gate-lede">Session links, readings and materials for the second edition, December 1–4, 2026. Enter the participant password to continue.</p>
 
     <form class="gate-form" novalidate>
@@ -27,7 +27,7 @@ body-classes: public
       </div>
       <p class="gate-message" id="gate-message" role="status" aria-live="polite"></p>
       <label class="gate-remember"><input type="checkbox" name="remember" checked> Keep me signed in on this device</label>
-      <noscript><p class="gate-message">The participant area needs JavaScript.</p></noscript>
+      <noscript><p class="gate-message">The second-edition area needs JavaScript.</p></noscript>
     </form>
 
     <div class="rule-hatched" aria-hidden="true"></div>

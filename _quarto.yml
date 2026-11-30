@@ -20,18 +20,18 @@ website:
   search: false
   navbar:
     collapse-below: xl
-    logo-href: /participants/index.qmd
+    logo-href: /second-edition/index.qmd
     # The brand links home; the six entries of this edition; other editions in one menu.
     left:
-      - href: participants/structuring-data.qmd
+      - href: second-edition/structuring-data.qmd
         text: Knowledge Design
-      - href: participants/preprocessing-data.qmd
+      - href: second-edition/preprocessing-data.qmd
         text: Preprocessing
-      - href: participants/analysing-data.qmd
+      - href: second-edition/analysing-data.qmd
         text: Analyzing
-      - href: participants/visualising-data.qmd
+      - href: second-edition/visualising-data.qmd
         text: Visualizing
-      - href: participants/resources.qmd
+      - href: second-edition/resources.qmd
         text: Resources
     right:
       - text: Editions
@@ -61,6 +61,7 @@ format:
       - _filters/site-root.lua
       - _filters/carry-forward.lua
       - _filters/slides.lua
+      - _filters/blocks.lua
     theme: [default, custom.scss]
     lang: en
     page-layout: full

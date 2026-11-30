@@ -14,8 +14,8 @@ function Meta(meta)
   meta["site-root"] = pandoc.MetaString(root)
   quarto.doc.include_text("in-header",
     '<link rel="preload" href="' .. root .. 'site_libs/bootstrap/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>')
-  -- The participant area stays out of search engines (the v1 gate is JavaScript only).
-  if relative:match("^participants[/\\]") then
+  -- The second-edition area stays out of search engines (the v1 gate is JavaScript only).
+  if relative:match("^second%-edition[/\\]") then
     quarto.doc.include_text("in-header", '<meta name="robots" content="noindex, nofollow">')
   end
   return meta

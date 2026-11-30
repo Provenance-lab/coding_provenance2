@@ -1,4 +1,6 @@
 ---
+aliases:
+  - ../participants/visualising-data.html
 title: "Visualizing Data"
 description: "Communicating findings through charts, maps and networks."
 entry: "004"

@@ -2,18 +2,18 @@
 name: Coding Provenance Workshop, Second Edition
 description: The materials site of the second edition, kept like a dealer's stock book.
 colors:
-  red: "#b0241b"
-  blue: "#1d4b8f"
-  blue-deep: "#12346a"
-  paper: "#f6f6f2"
+  red: "#c2307f"
+  blue: "#2a5db5"
+  blue-deep: "#1f4a96"
+  paper: "#ffffff"
   ink: "#1b1c19"
-  ink-2: "#4a4d46"
-  ink-3: "#63665e"
-  rule: "#bccadb"
-  rule-head: "#7f97b2"
-  wash: "#e9eef4"
-  code-ground: "#eef1f4"
-  plate-ground: "#e4e2dc"
+  ink-2: "#595959"
+  ink-3: "#6f6f6f"
+  rule: "#a4c2f4"
+  rule-head: "#3c78d8"
+  wash: "#edf3fd"
+  code-ground: "#edf3fd"
+  plate-ground: "#edf3fd"
 typography:
   display:
     fontFamily: "Archivo, 'Helvetica Neue', Arial, sans-serif"
@@ -159,6 +159,8 @@ The book is built to fill. Pages that hold no materials yet still look intention
 - Paintings in full colour, hung as plates, each with a full record, rights line and provenance.
 
 ## Colors
+
+Since November 2026 the participant area uses the colours of the workshop's slide decks: white ground, the decks' blues (#3c78d8, #a4c2f4, #edf3fd), their pink (#fcabd6, deepened to #c2307f where it marks text, in place of the margin red) and their yellow (#ffd966) as the selection tint. The front-matter tokens above hold the current values; descriptions below may still name the earlier stock-book shades.
 
 A near-monochrome register in warm paper and ink, with blue-grey ruling, one red for the margin and one blue for links.
 

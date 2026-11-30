@@ -12,7 +12,7 @@ A Quarto website for the second edition of the Coding Provenance Workshop (1–4
 
 1. **Start.** Run `git switch design-audit && git pull --ff-only`, `quarto --version` and `git push --dry-run origin design-audit`. If Quarto is missing, install 1.10.19 or newer from https://quarto.org/docs/download/ (on a Mac without admin rights, the `.tar.gz` build unpacks anywhere and runs as `bin/quarto`). If the push is refused, the user signs in to a GitHub account with write access to the repository (`gh auth login`, then `gh auth setup-git`). Done when the branch is current, Quarto prints a version and the dry-run push succeeds.
 2. **Edit.** Find the file in the map below.
-3. **Preview.** Start `quarto preview --no-browser` in the background and give the user the URL it prints. Pages under `participants/` ask for the workshop password, which the user types into the browser. Done when the user has seen the change and approved it.
+3. **Preview.** Start `quarto preview --no-browser` in the background and give the user the URL it prints. Pages under `second-edition/` ask for the workshop password, which the user types into the browser. Done when the user has seen the change and approved it.
 4. **Commit.** Commit to `design-audit` with a message that says what changed, then `git push origin design-audit`.
 5. **Publish**, when the user asks for it: publishing changes the public site at once. From the repository root, run this block as a single command:
 
@@ -39,7 +39,7 @@ A Quarto website for the second edition of the Coding Provenance Workshop (1–4
    git worktree remove --force "$OUT"
    ```
 
-6. **Verify.** GitHub rebuilds the site a minute or two after the push. Done when `curl -s "https://codingprovenance.org/PAGE?v=$RANDOM"` contains the new text (`PAGE` being e.g. `participants/resources.html`). The user's browser may show the old page for up to ten minutes; a hard reload fixes it.
+6. **Verify.** GitHub rebuilds the site a minute or two after the push. Done when `curl -s "https://codingprovenance.org/PAGE?v=$RANDOM"` contains the new text (`PAGE` being e.g. `second-edition/resources.html`). The user's browser may show the old page for up to ten minutes; a hard reload fixes it.
 
 To take a publish back, fix the source and publish again. If the live site has to return to the previous version at once, add a worktree as in the block, run `git revert --no-edit HEAD` in it, and `git push origin HEAD:gh-pages`.
 
@@ -49,8 +49,8 @@ To take a publish back, fix the source and publish again. If the live site has t
 |---|---|
 | Front page | `index.qmd` |
 | Password page between the front page and the materials | `access.qmd` |
-| A materials page | `participants/<page>.qmd` |
-| Materials table and dates on the participants' home | `participants/index.qmd` |
+| A materials page | `second-edition/<page>.qmd` |
+| Materials table and dates on the participants' home | `second-edition/index.qmd` |
 | Navigation menu, order of the entries | `_quarto.yml` (`navbar`, `ledger-order`) |
 | Colours, type, spacing | `custom.scss`, within the decisions in `DESIGN.md` |
 

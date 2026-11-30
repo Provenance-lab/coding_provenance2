@@ -1,16 +1,17 @@
 /*-- scss:defaults --*/
 
-// The stock book: near-white paper, ink, blue ruling, one red margin rule.
-$paper:      #f6f6f2;
+// The stock book, in the colours of the workshop's slide decks: white paper,
+// ink, the decks' blues for ruling and links, their pink for the margin rule.
+$paper:      #ffffff;
 $ink:        #1b1c19;
-$ink-2:      #4a4d46;   // secondary text, 7.9:1 on paper
-$ink-3:      #63665e;   // tertiary text, 5.4:1 on paper
-$rule:       #bccadb;   // blue hairline ruling
-$rule-head:  #7f97b2;   // the heavier rule under column heads
-$red:        #b0241b;   // margin rule and status marks, 6.2:1 on paper
-$blue:       #1d4b8f;   // links, the ledger's blue ink, 7.9:1 on paper
-$blue-deep:  #12346a;
-$wash:       #e9eef4;   // row hover and pressed controls
+$ink-2:      #595959;   // secondary text, the decks' grey, 7.0:1 on paper
+$ink-3:      #6f6f6f;   // tertiary text, 5.0:1 on paper
+$rule:       #a4c2f4;   // the decks' light blue, hairline ruling
+$rule-head:  #3c78d8;   // the decks' blue, the heavier rule under column heads
+$red:        #c2307f;   // the decks' pink, deepened for text: margin rule and status marks, 5.2:1 on paper
+$blue:       #2a5db5;   // the decks' blue, deepened for links, 6.3:1 on paper
+$blue-deep:  #1f4a96;
+$wash:       #edf3fd;   // the decks' pale blue: row hover and pressed controls
 
 $ledger-font: "Archivo", "Helvetica Neue", Arial, sans-serif;
 
@@ -36,7 +37,7 @@ $footer-bg: $paper;
 $footer-fg: $ink-2;
 
 $code-color: $ink;
-$code-block-bg: #eef1f4;
+$code-block-bg: #edf3fd;
 
 /*-- scss:rules --*/
 
@@ -147,7 +148,7 @@ body::before {
   z-index: 0;
 }
 
-::selection { background: #f1d5d0; color: var(--ink); }
+::selection { background: #ffd966; color: var(--ink); }
 
 .skip-link {
   position: absolute;
@@ -446,8 +447,23 @@ main.content > section > ol {
 // ---------- Page head (title block partial) ----------
 .ledger-head {
   position: relative;
+  isolation: isolate;
   margin: 3.5rem 0 3rem;
 }
+
+// The slide decks' tile grid, set to the right of each page title.
+.ledger-head::after {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+  z-index: -1;
+  width: 313px;
+  height: 175px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='313' height='175' viewBox='0 0 313 175'%3E%3Crect x='92' y='0' width='37' height='37' rx='8' fill='%23fcabd6'/%3E%3Crect x='138' y='0' width='37' height='37' rx='8' fill='%23edf3fd'/%3E%3Crect x='184' y='0' width='37' height='37' rx='8' fill='%23ffd966'/%3E%3Crect x='230' y='0' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='276' y='0' width='37' height='37' rx='8' fill='%233c78d8'/%3E%3Crect x='92' y='46' width='37' height='37' rx='8' fill='%23edf3fd'/%3E%3Crect x='139' y='47' width='35' height='35' rx='8' fill='none' stroke='%23d5d9e6' stroke-width='1.5' stroke-dasharray='5 4'/%3E%3Crect x='184' y='46' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='230' y='46' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='276' y='46' width='37' height='37' rx='8' fill='%233c78d8'/%3E%3Crect x='46' y='92' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='92' y='92' width='37' height='37' rx='8' fill='%23ffd966'/%3E%3Crect x='138' y='92' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='184' y='92' width='37' height='37' rx='8' fill='%23fcabd6'/%3E%3Crect x='230' y='92' width='37' height='37' rx='8' fill='%233c78d8'/%3E%3Crect x='276' y='92' width='37' height='37' rx='8' fill='%233c78d8'/%3E%3Crect x='0' y='138' width='37' height='37' rx='8' fill='%23fcabd6'/%3E%3Crect x='46' y='138' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='93' y='139' width='35' height='35' rx='8' fill='none' stroke='%23d5d9e6' stroke-width='1.5' stroke-dasharray='5 4'/%3E%3Crect x='138' y='138' width='37' height='37' rx='8' fill='%23edf3fd'/%3E%3Crect x='184' y='138' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='230' y='138' width='37' height='37' rx='8' fill='%23a4c2f4'/%3E%3Crect x='276' y='138' width='37' height='37' rx='8' fill='%233c78d8'/%3E%3C/svg%3E") no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 1100px) { .ledger-head::after { display: none; } }
 
 .ledger-gutter {
   position: absolute;
@@ -510,6 +526,72 @@ main.content > section > ol {
 }
 .status[data-status="entered" i]::before { background: var(--red); }
 
+// Index of a page's parts, under the page head: one tile per part, linked to
+// its heading. Tiles take the slide decks' colours in turn.
+.part-index {
+  margin: 2.25rem 0 1.25rem;
+
+  .part-index-label { @extend %column-head; margin: 0 0 0.75rem; }
+  ol {
+    list-style: none;
+    counter-reset: part;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+  }
+  li { counter-increment: part; margin: 0; }
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1rem 2.75rem 1.1rem 1.1rem;
+    border-radius: 12px;
+    background: var(--wash);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  a::before {
+    content: counter(part, decimal-leading-zero);
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.4rem;
+    border-radius: 7px;
+    background: #fcabd6;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  li:nth-child(3n+2) a::before { background: #ffd966; }
+  li:nth-child(3n) a::before { background: var(--blue); color: #fff; }
+  a::after {
+    content: "\2193";
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    color: var(--blue);
+    font-weight: 600;
+    transition: transform 160ms var(--ease-out);
+  }
+  .pi-title { font-size: 1.125rem; font-weight: 650; font-stretch: 106%; line-height: 1.25; }
+  .pi-note { font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
+  a:hover { background: #dde8fb; }
+  a:hover .pi-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  a:hover::after { transform: translateY(2px); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .part-index a, .part-index a::after { transition: none; } }
+
+// Headings reached from the index clear the sticky navbar.
+#quarto-document-content h2[id] { scroll-margin-top: 5rem; }
+
 .status-note {
   max-width: var(--measure);
   margin: 1.5rem 0 0;
@@ -526,7 +608,7 @@ main.content > section > ol {
     max-width: 100%;
     height: auto;
     max-height: min(82vh, 52rem);
-    background: #e4e2dc;
+    background: #edf3fd;
   }
 
   figcaption {
@@ -602,7 +684,7 @@ main.content > section > ol {
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   button:hover { color: var(--ink); background: var(--wash); }
-  button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+  button[aria-pressed="true"] { color: var(--paper); background: var(--blue); }
 }
 
 html:not(.js) .prov-switch { display: none; }
@@ -892,7 +974,7 @@ body.landing .cover { padding-top: 2.5rem; }
     height: auto;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    background: #e4e2dc;
+    background: #edf3fd;
     transition: opacity 200ms var(--ease-out);
   }
   a:hover img { opacity: 0.9; }
@@ -927,7 +1009,7 @@ body.landing .cover { padding-top: 2.5rem; }
     aspect-ratio: 21 / 9;
     object-fit: cover;
     object-position: 50% 72%;
-    background: #e4e2dc;
+    background: #edf3fd;
   }
   figcaption {
     margin-top: 0.6rem;
@@ -1009,9 +1091,9 @@ main.content table:not(.ledger-table):not(.prov-table) {
 }
 
 div.sourceCode, pre {
-  background: #eef1f4;
+  background: #edf3fd;
   border: 0;
-  border-radius: 2px;
+  border-radius: 9px;
 }
 
 // Callouts are ruled notes in the book, labelled like a column head.
@@ -1047,7 +1129,7 @@ code span.fu, code span.kw, code span.cf { color: var(--ink); font-weight: 600; 
 code span.co, code span.do, code span.an { color: var(--ink-3); font-style: italic; }
 code span.dv, code span.bn, code span.fl, code span.cn, code span.sc { color: var(--red); }
 code span.op, code span.ot, code span.va, code span.at { color: var(--ink-2); }
-:not(pre) > code { padding: 0.1em 0.3em; background: #e9ece6; border-radius: 2px; color: var(--ink); }
+:not(pre) > code { padding: 0.1em 0.3em; background: #edf3fd; border-radius: 2px; color: var(--ink); }
 
 .code-copy-button .bi { display: none; }
 .code-copy-button::before {
@@ -1675,19 +1757,56 @@ body.public {
 
 // ---------- Slides embedded from Google Slides (_filters/slides.lua) ----------
 .slides-frame {
-  margin: 0.5rem 0 1rem;
   max-width: 52rem;
-
-  figcaption { margin-top: 0.6rem; font-size: 0.9375rem; }
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-radius: 14px;
+  background: var(--wash);
 }
+.slides-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.35rem 0.15rem 0.6rem;
+  margin: 0;
+
+  .sh-mark { flex: none; width: 0.9rem; height: 0.9rem; border-radius: 4px; background: #fcabd6; }
+  .sh-title { font-weight: 650; font-stretch: 106%; color: var(--ink); }
+  .sh-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+  .sh-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--blue);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .sh-actions a::after { content: "\2197"; }
+  .sh-actions a:hover { background: var(--blue); color: var(--paper); }
+  .sh-actions a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+}
+// Google's embed adds a 36px toolbar under the slide; leaving room for it
+// keeps the slide at full width, without black bars at the sides.
 .slides-viewport {
   position: relative;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--rule-head);
-  background: var(--wash);
+  height: 0;
+  padding-bottom: calc(56.25% + 36px);
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
 
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 }
+// On phones the toolbar wraps to two lines.
+@media (max-width: 480px) { .slides-viewport { padding-bottom: calc(56.25% + 68px); } .slides-frame { padding: 0.4rem 0.5rem 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .slides-head .sh-actions a { transition: none; } }
 
 // ---------- Data files from Google Drive (_filters/slides.lua) ----------
 .file-frame {
@@ -1744,6 +1863,82 @@ body.public {
   &::after { content: "↗"; color: var(--blue); }
   &:hover { border-color: var(--ink); }
 }
+// Datasets card: a pale-blue tile with the decks' yellow mark and a folder link.
+.datasets-card {
+  display: flex;
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 0.5rem 0 1.5rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  border-radius: 12px;
+  background: var(--wash);
+
+  .dc-mark { flex: none; width: 2rem; height: 2rem; border-radius: 7px; background: #ffd966; }
+  .dc-body { min-width: 0; }
+  p.dc-title { color: var(--ink);
+    margin: 0.15rem 0 0.35rem; font-size: 1.125rem; font-weight: 650; font-stretch: 106%; }
+  p { margin: 0 0 1rem; color: var(--ink-2); }
+  .datasets-button { border-radius: 8px; }
+}
+
+// Code steps: one fold-down row per chunk, numbered within its part.
+section.level2 { counter-reset: code-step; }
+.code-step {
+  counter-increment: code-step;
+  max-width: 52rem;
+  margin: 0 0 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+    font-weight: 650;
+    transition: background-color 160ms var(--ease-out);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    margin-left: auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 160ms var(--ease-out);
+  }
+  summary:hover { background: var(--wash); }
+  summary:hover .cs-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .cs-no {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 7px;
+    background: #a4c2f4;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .cs-no::before { content: counter(code-step, decimal-leading-zero); }
+  &[open] { border-color: var(--rule-head); }
+  &[open] summary { border-radius: 12px 12px 0 0; }
+  &[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  &[open] .cs-no { background: var(--blue); color: #fff; }
+  .cs-body { min-width: 0; padding: 0.25rem 1rem 1rem; }
+  .cs-body pre, .cs-body pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cs-body > p { margin: 0 0 0.75rem; color: var(--ink-2); max-width: var(--measure); }
+  .cs-body div.sourceCode, .cs-body pre { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .code-step summary, .code-step summary::after { transition: none; } }
 .datasets-button {
   display: inline-flex;
   align-items: center;

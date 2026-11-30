@@ -1,4 +1,6 @@
 ---
+aliases:
+  - ../participants/index.html
 pagetitle: "Coding Provenance Workshop — Second Edition"
 description: "Materials for the second edition of the Coding Provenance Workshop, December 1 to 4, 2026, Getty Research Institute, Los Angeles."
 body-classes: landing

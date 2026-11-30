@@ -26,6 +26,16 @@ $endif$
 $if(status-note)$
 <p class="status-note">$status-note$</p>
 $endif$
+$if(section-index)$
+<nav class="part-index" aria-labelledby="part-index-label">
+<p class="part-index-label" id="part-index-label">In this section</p>
+<ol>
+$for(section-index)$
+<li><a href="#$it.id$"><span class="pi-title">$it.title$</span>$if(it.note)$<span class="pi-note">$it.note$</span>$endif$</a></li>
+$endfor$
+</ol>
+</nav>
+$endif$
 </header>
 $if(plate)$
 <figure class="plate">

@@ -24,11 +24,11 @@ To publish a change, build the site and replace the contents of `gh-pages` with 
 
 - `index.qmd`: the public front page, in the Provenance Lab's style (statement on provenance timelines, the Lab's MailerLite newsletter form).
 - `access.qmd`: the participant gate, between the front page and the materials.
-- `participants/`: the materials site (the stock-book pages described below). The navbar brand links to `participants/index.html`.
+- `second-edition/`: the materials site (the stock-book pages described below). The navbar brand links to `second-edition/index.html`.
 
 ### The participant password (v1)
 
-The gate compares a hash of what is typed with the value of `window.CP_ACCESS` in `_includes/head.html`; every page under `participants/` checks the same value and sends visitors without it to the gate. This keeps casual visitors out. It is **not** security: the pages are still public files, and anyone who reads the source can get past it. Search engines are asked not to index the participant pages. Do it properly in v2 (for example Cloudflare Access in front of GitHub Pages, or StatiCrypt to encrypt the pages).
+The gate compares a hash of what is typed with the value of `window.CP_ACCESS` in `_includes/head.html`; every page under `second-edition/` checks the same value and sends visitors without it to the gate. This keeps casual visitors out. It is **not** security: the pages are still public files, and anyone who reads the source can get past it. Search engines are asked not to index the participant pages. Do it properly in v2 (for example Cloudflare Access in front of GitHub Pages, or StatiCrypt to encrypt the pages).
 
 To change the password, compute the new hash and replace the value of `window.CP_ACCESS`:
 
@@ -55,7 +55,7 @@ part: "Workflow, step 1 of 4"
 ---
 ```
 
-Write the page below the front matter as usual. If the title or description changes, update the matching row in the Materials table on the participants' home page (`participants/index.qmd`) too.
+Write the page below the front matter as usual. If the title or description changes, update the matching row in the Materials table on the participants' home page (`second-edition/index.qmd`) too.
 
 ### Paintings
 

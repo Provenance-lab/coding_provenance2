@@ -1,4 +1,6 @@
 ---
+aliases:
+  - ../participants/analysing-data.html
 title: "Analyzing Data"
 description: "Basic statistics, visualization and network analysis for provenance data."
 entry: "003"

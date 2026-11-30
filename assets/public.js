@@ -2,7 +2,7 @@
 
 // ---------- Participant gate (v1) ----------
 // Compares a PBKDF2 hash of what was typed with window.CP_ACCESS. This keeps
-// casual visitors out of participants/; it is not security.
+// casual visitors out of second-edition/; it is not security.
 (() => {
   const form = document.querySelector('.gate-form');
   if (!form) return;
@@ -10,7 +10,7 @@
   const params = new URLSearchParams(location.search);
   const requested = params.get('next') || 'index.html';
   const next = /^[a-z0-9-]+(\.html)?$/.test(requested) ? requested : 'index.html';
-  const destination = `participants/${next}`;
+  const destination = `second-edition/${next}`;
 
   let token = null;
   try { token = sessionStorage.getItem('cp-access') || localStorage.getItem('cp-access'); } catch (e) {}

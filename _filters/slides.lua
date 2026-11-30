@@ -15,11 +15,18 @@ function Div(div)
   end
   local embed = "https://docs.google.com/presentation/d/" .. id .. "/embed?start=false&loop=false"
   local open = "https://docs.google.com/presentation/d/" .. id .. "/edit?usp=sharing"
+  local present = "https://docs.google.com/presentation/d/" .. id .. "/present"
   local title = div.attributes["title"] or "Slides"
+  local label = title:gsub("%s+[Ss]lides$", "")
   return pandoc.RawBlock("html",
     '<figure class="slides-frame">' ..
+    '<figcaption class="slides-head"><span class="sh-mark" aria-hidden="true"></span>' ..
+    '<span class="sh-title">' .. label .. '</span>' ..
+    '<span class="sh-actions">' ..
+    '<a href="' .. present .. '" target="_blank" rel="noopener">Present</a>' ..
+    '<a href="' .. open .. '" target="_blank" rel="noopener">Google Slides</a>' ..
+    '</span></figcaption>' ..
     '<div class="slides-viewport"><iframe src="' .. embed .. '" title="' .. title .. '" loading="lazy" allowfullscreen></iframe></div>' ..
-    '<figcaption><a href="' .. open .. '" target="_blank" rel="noopener">Open the slides in Google Slides</a></figcaption>' ..
     '</figure>')
 end
 
