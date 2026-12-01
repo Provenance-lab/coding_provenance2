@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>Preprocessing Data – Coding Provenance</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -68,10 +74,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d06353bc4877e1c1f395a1783c3aa66e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-b20cf6c71c2430a6fc1b0d4561817aef.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -318,28 +324,28 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Upload the CSV and load it with pandas</span></summary><div class="cs-body">
 <p>We work in Google Colab. Before running the code, upload the dataset to your notebook: download <code>2_momi_subset.csv</code> from the datasets folder above, click the folder icon in Colab’s left sidebar, then the upload icon, and choose the file. Colab deletes uploaded files when the session ends, so upload it again if you come back later.</p>
 <p>The code imports pandas, a Python library for working with tables, under the short name <code>pd</code>. It then reads the CSV into a table called <code>df</code> (short for <em>DataFrame</em>, pandas’ name for a table) and shows its first five rows.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load pandas, the library for working with tables, under the short name pd</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load pandas, the library for working with tables, under the short name pd</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the uploaded CSV file into a table called df</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"2_momi_subset.csv"</span>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the first five rows to check that the file loaded correctly</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Make a subset with the ID and the provenance</span></summary><div class="cs-body">
 <p>The table has many columns, but for this exercise we only need two: <code>MOMI_id</code>, which identifies each artwork, and <code>provenance</code>, the text we will turn into structured data. We keep just those two in a new, smaller table called <code>subset</code>, so we can always trace each provenance text back to its artwork through its ID.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pick the two columns we need, by name, from the full table df.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pick the two columns we need, by name, from the full table df.</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># .copy() makes subset a separate table, so changing it later leaves df untouched.</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>subset <span class="op">=</span> df[[<span class="st">"MOMI_id"</span>, <span class="st">"provenance"</span>]].copy()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the first five rows to check the result</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>subset.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>subset.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Split each provenance text into events</span></summary><div class="cs-body">
 <p>A provenance text lists the owners of a work one after the other. Each owner or change of hands is one <em>event</em>, and events are separated by a semicolon (the work passed directly to the next owner) or a full stop (there is a gap in what we know). We cut the text at every <code>;</code> and <code>.</code>, but not at the full stops of abbreviations such as <em>M.</em>, <em>Co.</em> or <em>Feb.</em>: spaCy’s tokenizer recognizes these and keeps them inside the event. First we remove HTML tags and the notes in square brackets, which have full stops of their own.</p>
 <p>Every event gets an id built from the MoMI id, so it is unique and can always be traced back to its artwork: <code>MOMI_854_E01</code>, <code>MOMI_854_E02</code> and so on.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> spacy</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># A blank English model: it only cuts text into words and knows abbreviations such as "Co." and "Feb."</span></span>
@@ -375,12 +381,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        })</span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>events <span class="op">=</span> pd.DataFrame(rows)</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>events</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>events</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Check the events for cutting mistakes</span></summary><div class="cs-body">
 <p>The computer cuts at every full stop it does not recognize as an abbreviation, so some events are cut in the wrong place. Three signs point to a mistake: an event of only one or two words, a bracket that opens and does not close, and an event that starts with a number. This cell adds a <code>check</code> column and shows only the events that need a look. Read each one next to the original provenance text before deciding what to do.</p>
 <p>In this dataset it finds four pieces: <em>stock no.</em> was taken for the end of an event.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Signs that an event may have been cut in the wrong place</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Signs that an event may have been cut in the wrong place</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_event(text):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    problems <span class="op">=</span> []</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(text.split()) <span class="op">&lt;</span> <span class="dv">3</span>:                  <span class="co"># fewer than three words</span></span>
@@ -395,11 +401,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>events[<span class="st">"check"</span>] <span class="op">=</span> events[<span class="st">"event_text"</span>].<span class="bu">apply</span>(check_event)</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Show only the events that need a look</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>events[events[<span class="st">"check"</span>] <span class="op">!=</span> <span class="st">""</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>events[events[<span class="st">"check"</span>] <span class="op">!=</span> <span class="st">""</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Fix the events</span></summary><div class="cs-body">
 <p>Write the ids of the events that were cut too early in <code>join_with_next</code>: each one is joined to the piece that follows it. Write any text you want to correct by hand in <code>corrections</code>. The two lists below hold the fixes for this dataset; for your own data, replace them with yours. The ids are then numbered again so they have no gaps, and the <code>check</code> column should now be empty.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Events that were cut too early: each one is joined to the event that follows it</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Events that were cut too early: each one is joined to the event that follows it</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>join_with_next <span class="op">=</span> [<span class="st">"MOMI_1310_E01"</span>, <span class="st">"MOMI_1310_E04"</span>]</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Events whose text you want to correct by hand: "event id": "corrected text"</span></span>
@@ -420,12 +426,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>fixed[<span class="st">"prov_event_id"</span>] <span class="op">=</span> fixed[<span class="st">"MOMI_id"</span>] <span class="op">+</span> <span class="st">"_E"</span> <span class="op">+</span> (fixed.groupby(<span class="st">"MOMI_id"</span>).cumcount() <span class="op">+</span> <span class="dv">1</span>).astype(<span class="bu">str</span>).<span class="bu">str</span>.zfill(<span class="dv">2</span>)</span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>fixed[<span class="st">"check"</span>] <span class="op">=</span> fixed[<span class="st">"event_text"</span>].<span class="bu">apply</span>(check_event)  <span class="co"># check again: this column should now be empty</span></span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>fixed</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>fixed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Turn each event into columns</span></summary><div class="cs-body">
 <p>Now we read each event with spaCy’s English model, which recognizes people (<code>PERSON</code>), organizations (<code>ORG</code>), places (<code>GPE</code>, <code>LOC</code>) and dates (<code>DATE</code>). The model learned English from news articles and does not know many art-world names, so we first teach it some names and patterns. Then each event becomes one row: the MoMI id, the event id, the event text, party 1, the method of transfer, party 2 (and party 3 and more if an event names more parties), the location and the date.</p>
 <p>The code only fills in what the event says. In <em>sold to Edith Wetmore</em>, only the buyer is named, so Edith Wetmore goes in party 2 and party 1 stays empty: we do not guess who the seller was. The result is a first draft. Read it against the event text: when a name is missed or wrong, add it to the patterns or to <code>NOT_PARTIES</code> and run the cell again.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the small English model: it finds people (PERSON), organizations (ORG), places (GPE, LOC) and dates (DATE)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the small English model: it finds people (PERSON), organizations (ORG), places (GPE, LOC) and dates (DATE)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    nlp <span class="op">=</span> spacy.load(<span class="st">"en_core_web_sm"</span>)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">OSError</span>:                                                          <span class="co"># not installed yet: download it once</span></span>
@@ -524,12 +530,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a>party_columns <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> structured.columns <span class="cf">if</span> c.startswith(<span class="st">"party_"</span>)]</span>
 <span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>party_columns.sort(key<span class="op">=</span><span class="kw">lambda</span> c: <span class="bu">int</span>(c.split(<span class="st">"_"</span>)[<span class="dv">1</span>]))</span>
 <span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>structured <span class="op">=</span> structured[[<span class="st">"MOMI_id"</span>, <span class="st">"prov_event_id"</span>, <span class="st">"event_text"</span>, party_columns[<span class="dv">0</span>], <span class="st">"method"</span>, <span class="op">*</span>party_columns[<span class="dv">1</span>:], <span class="st">"location"</span>, <span class="st">"date"</span>]]</span>
-<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a>structured</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a>structured</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Find the parties: individuals and cultural entities</span></summary><div class="cs-body">
 <p>The last table lists the parties named in each artwork’s provenance, of two types: <strong>individuals</strong> (people) and <strong>cultural entities</strong> (dealers, galleries, museums, auction houses and other institutions). Every different name gets its own <code>party_id</code>, which does not depend on the artwork: the same name has the same id wherever it appears, so you can follow one dealer across many works.</p>
 <p>Look at the names for Knoedler: <em>M. Knoedler &amp; Co.</em>, <em>Knoedler</em>, <em>M. Knoedler and Company</em> and <em>Knoedler &amp; Co.</em> are one firm with four ids. Bringing them together under one id is the next step, reconciliation, in Data preprocessing.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two types of party: a person is an individual, an organization is a cultural entity</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two types of party: a person is an individual, an organization is a cultural entity</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>TYPES <span class="op">=</span> {<span class="st">"PERSON"</span>: <span class="st">"individual"</span>, <span class="st">"ORG"</span>: <span class="st">"cultural entity"</span>}</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
@@ -545,12 +551,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>parties[<span class="st">"party_id"</span>] <span class="op">=</span> parties[<span class="st">"party_name"</span>].<span class="bu">map</span>(ids)</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>parties <span class="op">=</span> parties[[<span class="st">"MOMI_id"</span>, <span class="st">"party_id"</span>, <span class="st">"party_name"</span>, <span class="st">"party_type"</span>]]</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>parties</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>parties</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 <details class="code-step"><summary><span class="cs-no" aria-hidden="true"></span><span class="cs-title">Save and download the tables</span></summary><div class="cs-body">
 <p>This cell saves the three result tables as CSV files and puts all three in one Excel file, each table in its own sheet. Colab then downloads the four files to your computer, usually to your <em>Downloads</em> folder. Your browser may ask permission to download several files at once: click <em>Allow</em>. If a file does not arrive, open the folder icon in Colab’s left sidebar, right-click the file and choose <em>Download</em>. Colab deletes the files when the session ends, so download them before you close the notebook.</p>
 <p>All tables start with <code>MOMI_id</code>, so they can be joined together and linked back to the artwork.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The tables to save: a name for each file, and the table itself</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The tables to save: a name for each file, and the table itself</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tables <span class="op">=</span> {</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"events"</span>: fixed.drop(columns<span class="op">=</span><span class="st">"check"</span>),      <span class="co"># the checked events, without the check column</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"events_structured"</span>: structured,            <span class="co"># one row per event: parties, method, location, date</span></span>
@@ -570,7 +576,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> files</span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> tables:</span>
 <span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    files.download(<span class="ss">f"momi_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.csv"</span>)</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>files.download(<span class="st">"momi_results.xlsx"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>files.download(<span class="st">"momi_results.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></details>
 </section>
 </section>
@@ -705,13 +711,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
