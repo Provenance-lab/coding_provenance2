@@ -83,8 +83,8 @@ The same records in three formats. Switch between them to compare how each one h
 
 :::
 
-::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="All the files"}
-The example data in every format, and the other datasets of the workshop, in the shared workshop folder.
+::: {.datasets href="https://drive.google.com/drive/folders/1UhoXOvFQJu-6UWVVLHQI84HNHkVkkmfu?usp=sharing" title="Knowledge Design datasets"}
+The example data in every format, in the Knowledge Design folder of the workshop drive.
 :::
 
 ## Selected bibliography {#bibliography}

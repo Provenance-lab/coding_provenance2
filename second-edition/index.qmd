@@ -33,7 +33,7 @@ body-classes: landing
       <h3 id="day-1"><span class="day-no">Day 1</span> Tuesday, <time datetime="2026-12-01">December 1</time></h3>
       <dl>
         <div><dt>09:00–09:45</dt><dd>Breakfast together at the Angeleno Hotel<span class="sched-note">Meet &amp; greet participants</span></dd></div>
-        <div><dt>09:45–11:00</dt><dd>Opening Session<span class="sched-note">Why Coding Provenance? (Sandra van Ginhoven, Lynn Rother, Bárbara Romero-Ferrón). Introduction of participants &amp; time to mingle</span></dd></div>
+        <div><dt>09:45–11:00</dt><dd>Opening Session<span class="sched-note">Why Coding Provenance? (Sandra van Ginhoven, Lynn Rother, Bárbara Romero Ferrón). Introduction of participants &amp; time to mingle</span></dd></div>
         <div><dt>11:00–12:00</dt><dd>Workshop Part I – Knowledge Design</dd></div>
         <div><dt>12:00–13:00</dt><dd>Lunch Break</dd></div>
         <div><dt>13:00–18:00</dt><dd>Workshop Part I – Knowledge Design (continued)</dd></div>

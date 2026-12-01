@@ -113,8 +113,8 @@ Natural Language Processing
 
 ### Datasets
 
-::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="Workshop datasets"}
-The provenance records we work with in this session, in one shared folder. Download them before you start the exercises.
+::: {.datasets href="https://drive.google.com/drive/folders/1aIwWFUr0mcNq6KkNOhsFFqIR2YtfjZiy?usp=sharing" title="Raw text to data datasets"}
+The provenance records we work with in this session, including `2_momi_subset.csv`. Download them before you start the exercises.
 :::
 
 ### Code
@@ -433,6 +433,12 @@ Reconcile
 ### Slides
 
 ::: {.slides href="https://docs.google.com/presentation/d/1joG-8zGG7bv5-TjtUdpNX2QtP79pt7_kxb5QIN3BIUs/edit?usp=sharing" title="Data preprocessing slides"}
+:::
+
+### Datasets
+
+::: {.datasets href="https://drive.google.com/drive/folders/16_-DU2xOa3sGvmIjokOSOQRWHnspwC2W?usp=sharing" title="Preprocessing datasets"}
+The data we clean, normalize, harmonize and reconcile in this session. Download the files before you start the exercises.
 :::
 
 ### Sources

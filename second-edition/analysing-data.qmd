@@ -69,8 +69,8 @@ What Questions Can Be Asked
 
 ### Datasets
 
-::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="Workshop datasets"}
-The provenance data we analyze in this session, in the shared workshop folder. Download the files before you start the exercises.
+::: {.datasets href="https://drive.google.com/drive/folders/19z-pymNU6jIQ9GJeWIJ_8b5c4Nr588LS?usp=sharing" title="Analysis datasets"}
+The provenance data we analyze in this session. Download the files before you start the exercises.
 :::
 
 ### Tools
@@ -125,8 +125,8 @@ Intro to Gephi
 
 ### Datasets
 
-::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="Workshop datasets"}
-The provenance data we turn into networks in this session, in the shared workshop folder. Download the files before you open Gephi.
+::: {.datasets href="https://drive.google.com/drive/folders/14sh1pStEgi8nbH-eNmM9pE9y0m4E-nNI?usp=sharing" title="Network analysis datasets"}
+The provenance data we turn into networks in this session. Download the files before you open Gephi.
 :::
 
 ### Tools
