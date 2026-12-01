@@ -5,6 +5,13 @@ title: "Analyzing Data"
 description: "Basic statistics, visualization and network analysis for provenance data."
 entry: "003"
 part: "Workflow, step 3 of 4"
+section-index:
+  - id: data-analysis
+    title: "Introduction to data analysis"
+    note: "Basic statistics, data visualization, what questions can be asked"
+  - id: network-analysis
+    title: "Network analysis"
+    note: "What a network is, centrality and communities, an introduction to Gephi"
 plate:
   image: analysing
   width: 1600
@@ -41,7 +48,7 @@ plate:
       place: "Madrid"
 ---
 
-## Data analysis
+## Introduction to data analysis {#data-analysis}
 
 ### Agenda
 
@@ -60,7 +67,11 @@ What Questions Can Be Asked
 ::: {.slides href="https://docs.google.com/presentation/d/1lLeTob0HOnJonJxxRUN3qCIPvAWg_r_TlWTOfyhztWI/edit?usp=sharing" title="Data analysis slides"}
 :::
 
-[Open Datasets](https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing){.datasets-button target="_blank" rel="noopener"}
+### Datasets
+
+::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="Workshop datasets"}
+The provenance data we analyze in this session, in the shared workshop folder. Download the files before you start the exercises.
+:::
 
 ### Tools
 
@@ -89,7 +100,7 @@ What Questions Can Be Asked
 
 :::
 
-## Network analysis
+## Network analysis {#network-analysis}
 
 ### Agenda
 
@@ -112,7 +123,11 @@ Intro to Gephi
 ::: {.slides href="https://docs.google.com/presentation/d/1BW5n-8cpocyfdLSf-jT5BKN8rB-F3XgMh5HV-0Xaqe8/edit?usp=sharing" title="Network analysis slides"}
 :::
 
-[Open Datasets](https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing){.datasets-button target="_blank" rel="noopener"}
+### Datasets
+
+::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="Workshop datasets"}
+The provenance data we turn into networks in this session, in the shared workshop folder. Download the files before you open Gephi.
+:::
 
 ### Tools
 

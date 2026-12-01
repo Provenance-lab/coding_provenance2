@@ -60,7 +60,11 @@ What Do We Want to Communicate?
 ::: {.slides href="https://docs.google.com/presentation/d/1xdiVPNS8jrGYBgVBZ0yJ8ztSbLzthPyQuYOaJNMjdEc/edit?usp=sharing" title="Visualizing data slides"}
 :::
 
-[Open Datasets](https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing){.datasets-button target="_blank" rel="noopener"}
+### Datasets
+
+::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="Workshop datasets"}
+The provenance data we visualize in this session, in the shared workshop folder. Download the files before you start the exercises.
+:::
 
 ## Visualization examples
 
