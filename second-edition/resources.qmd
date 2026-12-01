@@ -5,10 +5,23 @@ title: "Bibliography & other Resources"
 description: "Readings, tutorials, tools and datasets for the workshop."
 entry: "005"
 part: "Reference"
+section-index:
+  - id: mandatory
+    title: "Mandatory readings"
+    note: "Read these before the workshop"
+  - id: gpi-tutorials
+    title: "Getty Provenance Index tutorials"
+    note: "Four videos on using the GPI"
+  - id: bibliography
+    title: "Bibliography"
+    note: "Further reading for every session"
+  - id: other
+    title: "Other resources"
+    note: "Standards, vocabularies and tools"
 ---
 
 
-## Mandatory readings
+## Mandatory readings {#mandatory}
 
 ::: {.ledger-list .required}
 
@@ -22,7 +35,7 @@ part: "Reference"
 
 :::
 
-## Getty Provenance Index tutorials
+## Getty Provenance Index tutorials {#gpi-tutorials}
 
 ::: {.link-list}
 - [Introduction to the Getty Provenance Index](https://www.youtube.com/watch?v=2Z1tyMOE6IE)
@@ -31,7 +44,7 @@ part: "Reference"
 - [Getty Provenance Index Explained: A Walkthrough](https://www.youtube.com/watch?v=RFvYS_5HrfI)
 :::
 
-## Bibliography
+## Bibliography {#bibliography}
 
 ::: {.ledger-list}
 
@@ -109,7 +122,7 @@ part: "Reference"
 
 :::
 
-## Other resources
+## Other resources {#other}
 
 ::: {.link-list}
 - [CARE Principles for Indigenous Data Governance](https://www.gida-global.org/careprinciples)

@@ -5,6 +5,19 @@ title: "Visualizing Data"
 description: "Communicating findings through charts, maps and networks."
 entry: "004"
 part: "Workflow, step 4 of 4"
+section-index:
+  - id: agenda
+    title: "Agenda"
+    note: "History, elements and types of visualizations"
+  - id: slides
+    title: "Slides and datasets"
+    note: "The Visualizing Data deck and the workshop data"
+  - id: examples
+    title: "Visualization examples"
+    note: "Projects to look at for ideas"
+  - id: bibliography
+    title: "Selected bibliography"
+    note: "Readings on visualizing data"
 plate:
   image: visualising
   width: 1600
@@ -41,7 +54,7 @@ plate:
       place: "Madrid; Jaén"
 ---
 
-## Agenda
+## Agenda {#agenda}
 
 ::: {.ledger-list}
 
@@ -55,7 +68,7 @@ What Do We Want to Communicate?
 
 :::
 
-## Slides
+## Slides {#slides}
 
 ::: {.slides href="https://docs.google.com/presentation/d/1xdiVPNS8jrGYBgVBZ0yJ8ztSbLzthPyQuYOaJNMjdEc/edit?usp=sharing" title="Visualizing data slides"}
 :::
@@ -66,7 +79,7 @@ What Do We Want to Communicate?
 The provenance data we visualize in this session, in the shared workshop folder. Download the files before you start the exercises.
 :::
 
-## Visualization examples
+## Visualization examples {#examples}
 
 ::: {.link-list}
 - [Cäsar Flaischlen’s *Graphische Litteratur-Tafel*](https://litteratur-tafel.weltliteratur.net/)
@@ -79,7 +92,7 @@ The provenance data we visualize in this session, in the shared workshop folder.
 - [Ebstorf Map Interactive Environment](https://warnke.web.leuphana.de/hyperimage/EbsKart/index.html#V23_007/)
 :::
 
-## Selected bibliography
+## Selected bibliography {#bibliography}
 
 ::: {.ledger-list}
 

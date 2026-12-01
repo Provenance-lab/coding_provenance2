@@ -5,6 +5,19 @@ title: "Knowledge Design"
 description: "How to organize provenance data into consistent, reusable structures."
 entry: "001"
 part: "Workflow, step 1 of 4"
+section-index:
+  - id: agenda
+    title: "Agenda"
+    note: "Datasets, databases, data models and ontologies, VISU"
+  - id: slides
+    title: "Slides"
+    note: "The Knowledge Design deck"
+  - id: data-formats
+    title: "Data formats"
+    note: "The same records as Excel, CSV and JSON"
+  - id: bibliography
+    title: "Selected bibliography"
+    note: "Readings on data, knowledge and art history"
 plate:
   image: structuring
   width: 1600
@@ -37,7 +50,7 @@ plate:
       place: "Madrid"
 ---
 
-## Agenda
+## Agenda {#agenda}
 
 ::: {.ledger-list}
 
@@ -55,12 +68,12 @@ Share It!
 
 :::
 
-## Slides
+## Slides {#slides}
 
 ::: {.slides href="https://docs.google.com/presentation/d/17kt7lfVd7RGu3SlAqMTJtPxOnyOHYAFmZ2OdVDC2GZ4/edit?usp=sharing" title="Knowledge Design slides"}
 :::
 
-## Data formats
+## Data formats {#data-formats}
 
 The same records in three formats. Switch between them to compare how each one holds the data.
 
@@ -83,9 +96,11 @@ The same records in three formats. Switch between them to compare how each one h
 
 :::
 
-[Open the folder with all the files in Google Drive](https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing){.folder-link target="_blank" rel="noopener"}
+::: {.datasets href="https://drive.google.com/drive/folders/1V7ugyB6jcKvRnCTsz5gJp1oaYblAbJFB?usp=sharing" title="All the files"}
+The example data in every format, and the other datasets of the workshop, in the shared workshop folder.
+:::
 
-## Selected bibliography
+## Selected bibliography {#bibliography}
 
 ::: {.ledger-list}
 
