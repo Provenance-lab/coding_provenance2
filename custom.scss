@@ -148,7 +148,7 @@ body::before {
   z-index: 0;
 }
 
-::selection { background: #ffd966; color: var(--ink); }
+::selection { background: #fdd6ea; color: var(--ink); }   // a pastel tint of the decks' pink
 
 .skip-link {
   position: absolute;

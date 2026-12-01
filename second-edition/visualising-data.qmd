@@ -5,19 +5,6 @@ title: "Visualizing Data"
 description: "Communicating findings through charts, maps and networks."
 entry: "004"
 part: "Workflow, step 4 of 4"
-section-index:
-  - id: agenda
-    title: "Agenda"
-    note: "History, elements and types of visualizations"
-  - id: slides
-    title: "Slides and datasets"
-    note: "The Visualizing Data deck and the workshop data"
-  - id: examples
-    title: "Visualization examples"
-    note: "Projects to look at for ideas"
-  - id: bibliography
-    title: "Selected bibliography"
-    note: "Readings on visualizing data"
 plate:
   image: visualising
   width: 1600

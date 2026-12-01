@@ -160,7 +160,7 @@ The book is built to fill. Pages that hold no materials yet still look intention
 
 ## Colors
 
-Since November 2026 the participant area uses the colours of the workshop's slide decks: white ground, the decks' blues (#3c78d8, #a4c2f4, #edf3fd), their pink (#fcabd6, deepened to #c2307f where it marks text, in place of the margin red) and their yellow (#ffd966) as the selection tint. The front-matter tokens above hold the current values; descriptions below may still name the earlier stock-book shades.
+Since November 2026 the participant area uses the colours of the workshop's slide decks: white ground, the decks' blues (#3c78d8, #a4c2f4, #edf3fd), their pink (#fcabd6, deepened to #c2307f where it marks text, in place of the margin red) and a pastel tint of their pink (#fdd6ea) as the selection tint. The front-matter tokens above hold the current values; descriptions below may still name the earlier stock-book shades.
 
 A near-monochrome register in warm paper and ink, with blue-grey ruling, one red for the margin and one blue for links.
 

@@ -5,19 +5,6 @@ title: "Bibliography & other Resources"
 description: "Readings, tutorials, tools and datasets for the workshop."
 entry: "005"
 part: "Reference"
-section-index:
-  - id: mandatory
-    title: "Mandatory readings"
-    note: "Read these before the workshop"
-  - id: gpi-tutorials
-    title: "Getty Provenance Index tutorials"
-    note: "Four videos on using the GPI"
-  - id: bibliography
-    title: "Bibliography"
-    note: "Further reading for every session"
-  - id: other
-    title: "Other resources"
-    note: "Standards, vocabularies and tools"
 ---
 
 

@@ -5,19 +5,6 @@ title: "Knowledge Design"
 description: "How to organize provenance data into consistent, reusable structures."
 entry: "001"
 part: "Workflow, step 1 of 4"
-section-index:
-  - id: agenda
-    title: "Agenda"
-    note: "Datasets, databases, data models and ontologies, VISU"
-  - id: slides
-    title: "Slides"
-    note: "The Knowledge Design deck"
-  - id: data-formats
-    title: "Data formats"
-    note: "The same records as Excel, CSV and JSON"
-  - id: bibliography
-    title: "Selected bibliography"
-    note: "Readings on data, knowledge and art history"
 plate:
   image: structuring
   width: 1600
