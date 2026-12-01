@@ -32,20 +32,22 @@ body-classes: landing
     <section class="schedule-day" aria-labelledby="day-1">
       <h3 id="day-1"><span class="day-no">Day 1</span> Tuesday, <time datetime="2026-12-01">December 1</time></h3>
       <dl>
-        <div><dt>09:00–10:00</dt><dd>Reception &amp; Coffee</dd></div>
-        <div><dt>10:00–12:00</dt><dd>Welcome Session</dd></div>
-        <div><dt>12:00–13:00</dt><dd>Lunch</dd></div>
-        <div><dt>13:00–18:00</dt><dd>Workshop Part I – Knowledge Design</dd></div>
-        <div><dt>18:30–20:00</dt><dd>Welcoming Snacks &amp; Drinks</dd></div>
+        <div><dt>09:00–09:45</dt><dd>Breakfast together at the Angeleno Hotel<span class="sched-note">Meet &amp; greet participants</span></dd></div>
+        <div><dt>09:45–11:00</dt><dd>Opening Session<span class="sched-note">Why Coding Provenance? (Sandra van Ginhoven, Lynn Rother, Bárbara Romero-Ferrón). Introduction of participants &amp; time to mingle</span></dd></div>
+        <div><dt>11:00–12:00</dt><dd>Workshop Part I – Knowledge Design</dd></div>
+        <div><dt>12:00–13:00</dt><dd>Lunch Break</dd></div>
+        <div><dt>13:00–18:00</dt><dd>Workshop Part I – Knowledge Design (continued)</dd></div>
+        <div><dt>18:00–20:00</dt><dd>Welcoming Snacks &amp; Drinks at the Angeleno Hotel</dd></div>
       </dl>
     </section>
     <section class="schedule-day" aria-labelledby="day-2">
       <h3 id="day-2"><span class="day-no">Day 2</span> Wednesday, <time datetime="2026-12-02">December 2</time></h3>
       <dl>
-        <div><dt>09:00–12:00</dt><dd>Workshop Part II &amp; III – Learning How to Code</dd></div>
-        <div><dt>12:00–13:30</dt><dd>Lunch Break &amp; Knoedler Archives Session</dd></div>
-        <div><dt>13:30–15:00</dt><dd>Workshop Part IV – Data Analysis</dd></div>
-        <div><dt>16:00–19:30</dt><dd>Book Launch &amp; Reception at the Getty Villa</dd></div>
+        <div><dt>09:00–12:00</dt><dd>Workshop Part II &amp; III – Learning How to Code<span class="sched-note">With greetings from Nancy Um, Associate Director, Research &amp; Knowledge Creation, Getty Research Institute</span></dd></div>
+        <div><dt>12:00–13:00</dt><dd>Lunch Break &amp; Knoedler Archives Session</dd></div>
+        <div><dt>13:00–14:30</dt><dd>Workshop Part IV – Data Analysis</dd></div>
+        <div><dt>14:30</dt><dd>Shuttle to the Getty Villa</dd></div>
+        <div><dt>16:00–17:30</dt><dd>Book Launch &amp; Reception at the Getty Villa</dd></div>
       </dl>
     </section>
     <section class="schedule-day" aria-labelledby="day-3">
@@ -53,17 +55,20 @@ body-classes: landing
       <dl>
         <div><dt>09:00–12:00</dt><dd>Workshop Part V – Network Analysis</dd></div>
         <div><dt>12:00–13:00</dt><dd>Lunch Break</dd></div>
-        <div><dt>13:00–14:30</dt><dd>Presentation of Getty Digital</dd></div>
+        <div><dt>13:00–14:30</dt><dd>Presentation by David Newbury<span class="sched-note">Senior Director, Public Technologies, Getty</span></dd></div>
         <div><dt>15:00–18:00</dt><dd>Workshop Part VI – Information Visualization</dd></div>
-        <div><dt>19:00</dt><dd>Pizza at the Getty Scholar Housing</dd></div>
+        <div><dt>19:00</dt><dd>Group Dinner at Lulu’s, Hammer Museum<span class="sched-note">With Andrew Perchuk, Interim Director, Getty Research Institute</span></dd></div>
       </dl>
     </section>
     <section class="schedule-day" aria-labelledby="day-4">
       <h3 id="day-4"><span class="day-no">Day 4</span> Friday, <time datetime="2026-12-04">December 4</time></h3>
       <dl>
-        <div><dt>09:00–13:00</dt><dd>Work on Projects</dd></div>
+        <div><dt>09:00–15:00</dt><dd>Work on Projects<span class="sched-note">Lunch break included</span></dd></div>
         <div><dt>15:00</dt><dd>Group Presentations</dd></div>
-        <div><dt>18:00</dt><dd>Dinner</dd></div>
+        <div><dt>17:00</dt><dd>End of Workshop<span class="sched-note">Shuttle to Scholar Housing / South Gate</span></dd></div>
+        <div><dt>17:00–18:30</dt><dd>Optional Time to Visit the Museum</dd></div>
+        <div><dt>18:30</dt><dd>Shuttle to Scholar Housing</dd></div>
+        <div><dt>19:00</dt><dd>Pizza at the Getty Scholar Housing<span class="sched-note">With Emily Pugh, Principal Research Specialist; Kim Richter, Senior Research Specialist; and Alicia Houtrouw, Senior Project Manager, all Getty Research Institute</span></dd></div>
       </dl>
     </section>
   </div>

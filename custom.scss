@@ -1753,6 +1753,7 @@ body.public {
   }
   dt { font-weight: 500; color: var(--ink-2); font-size: 0.9375rem; font-variant-numeric: tabular-nums lining-nums; }
   dd { margin: 0; font-size: 0.9375rem; }
+  .sched-note { display: block; margin-top: 0.2rem; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.4; }
 }
 
 // ---------- Slides embedded from Google Slides (_filters/slides.lua) ----------
