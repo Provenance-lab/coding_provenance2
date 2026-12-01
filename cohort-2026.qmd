@@ -27,7 +27,7 @@ body-classes: public
 
   <section class="pub-page-section" aria-label="Participants of the second cohort">
     <ul class="pub-people pub-cohort">
-      <li>Claudia Andratschke, PhD<span>Head of Collections and Research</span><span>Niedersächsisches Landesmuseum Hannover</span><span>Director of the Provenance Research Network of Lower Saxony</span><span class="pub-place">Hanover, Germany</span></li>
+      <li>Claudia Andratschke, PhD<span>Head of Collections and Research</span><span>Niedersächsisches Landesmuseum Hannover</span><span>Head of the Provenance Research Network of Lower Saxony</span><span class="pub-place">Hanover, Germany</span></li>
       <li>Felipe Armstrong Bruzzone, PhD<span>Chief Curator</span><span>Museo Chileno de Arte Precolombino</span><span class="pub-place">Santiago, Chile</span></li>
       <li>Barbora Bartunkova, PhD<span>Provenance Specialist, Department of Painting and Sculpture</span><span>The Museum of Modern Art</span><span class="pub-place">New York, United States</span></li>
       <li>Sarah Csernay, MA<span>Provenance Researcher</span><span>Nordamerika Native Museum (NONAM) and Naturmuseum Winterthur</span><span class="pub-place">Zurich and Winterthur, Switzerland</span></li>
