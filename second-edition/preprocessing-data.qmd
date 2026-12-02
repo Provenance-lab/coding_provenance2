@@ -92,6 +92,8 @@ How Large Language Models Work
 - [Programming Historian](https://programminghistorian.org/)
 - [Python Documentation](https://docs.python.org/3/)
 - [Python Official Website](https://www.python.org/)
+- [Word Embedding Demo](https://www.cs.cmu.edu/~dst/WordEmbeddingDemo/index.html) — An interactive demo that shows how a computer turns words into numbers, so that words with similar meanings sit close together
+- [Map of English Wikipedia](https://atlas.nomic.ai/map/475c26d7-b142-4795-9887-02b6eeb18dc0/0d312be6-a3bb-4586-b6b7-53dcd0cbefa5) — A Nomic Atlas map of Wikipedia in which every dot is a piece of text and similar texts sit close together
 :::
 
 ## From raw text to structured data {#raw-text}
