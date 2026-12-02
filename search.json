@@ -151,7 +151,7 @@
     "href": "second-edition/preprocessing-data.html#python",
     "title": "Preprocessing Data",
     "section": "Python",
-    "text": "Python\n\nAgenda\n\nWhat is Python?\nUnderstanding Python as a Language\nWhy Generative AI is Helpful for Coding Purposes\nWriting Good Prompts\nHow Large Language Models Work\n\n\n\nSlides\nPythonPresentGoogle Slides\n\n\nOther coding environments\n\n\nVisual Studio Code Tutorial\n\n\n\n\nResources\n\n\nGoogle Colab\nVisual Studio Code\nProgramming Historian\nPython Documentation\nPython Official Website"
+    "text": "Python\n\nAgenda\n\nWhat is Python?\nUnderstanding Python as a Language\nWhy Generative AI is Helpful for Coding Purposes\nWriting Good Prompts\nHow Large Language Models Work\n\n\n\nSlides\nPythonPresentGoogle Slides\n\n\nOther coding environments\n\n\nVisual Studio Code Tutorial\n\n\n\n\nResources\n\n\nGoogle Colab\nVisual Studio Code\nProgramming Historian\nPython Documentation\nPython Official Website\nWord Embedding Demo — An interactive demo that shows how a computer turns words into numbers, so that words with similar meanings sit close together\nMap of English Wikipedia — A Nomic Atlas map of Wikipedia in which every dot is a piece of text and similar texts sit close together"
   },
   {
     "objectID": "second-edition/preprocessing-data.html#raw-text",
