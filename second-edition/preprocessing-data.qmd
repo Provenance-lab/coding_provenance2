@@ -443,6 +443,22 @@ Reconcile
 The data we clean, normalize, harmonize and reconcile in this session. Download the files before you start the exercises.
 :::
 
+### OpenRefine reconciliation
+
+We reconcile the data in [OpenRefine](https://openrefine.org/). To add a reconciliation service, open a column's menu, choose *Reconcile* › *Start reconciling…*, click *Add Standard Service…* and paste one of the addresses below. Use the Copy button to copy an address.
+
+**Wikidata reconci.link (en)**
+
+```text
+https://wikidata.reconci.link/en/api
+```
+
+**Getty Vocabularies Reconciliation Service**
+
+```text
+https://services.getty.edu/vocab/reconcile/
+```
+
 ### Sources
 
 ::: {.link-list}
