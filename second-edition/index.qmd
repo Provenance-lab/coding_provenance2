@@ -103,6 +103,11 @@ body-classes: landing
       </tr>
       <tr>
         <td class="no">005</td>
+        <td class="entry"><a href="final-presentations.html">Final Presentations</a><span class="desc">Datasets for the group projects.</span></td>
+        <td class="part">Projects</td>
+      </tr>
+      <tr>
+        <td class="no">006</td>
         <td class="entry"><a href="resources.html">Bibliography &amp; Resources</a><span class="desc">Readings, tutorials, tools and datasets.</span></td>
         <td class="part">Reference</td>
       </tr>

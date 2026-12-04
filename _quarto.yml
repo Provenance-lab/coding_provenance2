@@ -21,7 +21,7 @@ website:
   navbar:
     collapse-below: xl
     logo-href: /second-edition/index.qmd
-    # The brand links home; the six entries of this edition; other editions in one menu.
+    # The brand links home; the entries of this edition; other editions in one menu.
     left:
       - href: second-edition/structuring-data.qmd
         text: Knowledge Design
@@ -31,6 +31,8 @@ website:
         text: Analyzing
       - href: second-edition/visualising-data.qmd
         text: Visualizing
+      - href: second-edition/final-presentations.qmd
+        text: Final Presentations
       - href: second-edition/resources.qmd
         text: Resources
     right:
@@ -53,7 +55,8 @@ ledger-order:
   - { page: preprocessing-data, entry: "002", title: "Preprocessing Data" }
   - { page: analysing-data, entry: "003", title: "Analyzing Data" }
   - { page: visualising-data, entry: "004", title: "Visualizing Data" }
-  - { page: resources, entry: "005", title: "Bibliography & other Resources" }
+  - { page: final-presentations, entry: "005", title: "Final Presentations" }
+  - { page: resources, entry: "006", title: "Bibliography & other Resources" }
 
 format:
   html:

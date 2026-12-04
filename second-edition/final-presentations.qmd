@@ -1,0 +1,12 @@
+---
+title: "Final Presentations"
+description: "Datasets for the group projects presented on the last day of the workshop."
+entry: "005"
+part: "Projects"
+---
+
+## Datasets {#datasets}
+
+::: {.datasets href="https://drive.google.com/drive/folders/1Xm0W1YmfmkDh2WUmnqdazAvkj4Aq6gZp?usp=sharing" title="Final presentations data"}
+The datasets for the group projects: the Knoedler stock books, the paintings of the Modern Migrants project that passed through Knoedler, and modern art at the Art Institute of Chicago. Each dataset has its own folder.
+:::

@@ -3,7 +3,7 @@ aliases:
   - ../participants/resources.html
 title: "Bibliography & other Resources"
 description: "Readings, tutorials, tools and datasets for the workshop."
-entry: "005"
+entry: "006"
 part: "Reference"
 ---
 
